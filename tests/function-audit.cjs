@@ -33,7 +33,7 @@ test('late AI explanation is cancelled when switching question',async t=>{
   const page=await pageFor(t);await upload(page,[q(1),q(2)]);await settings(page);
   let release;const delay=new Promise(r=>release=r);await page.route('https://audit-model.test/v1/chat/completions',async route=>{await delay;await route.fulfill({json:{choices:[{message:{content:'FIRST QUESTION RESULT'}}]}}).catch(()=>{});});
   await page.locator('#aiSimplifyBtn').click();await page.locator('#nextBtn').click();release();await page.waitForTimeout(120);
-  assert.doesNotMatch(await page.locator('#explanationText').innerText(),/FIRST QUESTION RESULT/);
+  assert.doesNotMatch(await page.locator('#aiResult').textContent(),/FIRST QUESTION RESULT/);
   assert.equal(await page.locator('#aiSimplifyBtn').isDisabled(),false);
 });
 test('late AI fill grading never records the next question',async t=>{
@@ -93,4 +93,96 @@ test('adapt completion opens adapted questions once, with navigation and answer 
   await upload(page,[q(1),q(2)]);let calls=0;await page.route('https://audit-model.test/v1/chat/completions',route=>{calls++;return route.fulfill({json:{choices:[{message:{content:JSON.stringify({question:'Adapted '+calls,answer:'AB'})}}]}})});
   await page.locator('#adaptBtn').click();await page.locator('[data-mode="single-to-multi"]').click();await page.locator('#adaptStartBtn').click();await page.waitForFunction(()=>document.querySelector('#adaptStartBtn').dataset.done==='true');await page.locator('#adaptStartBtn').click();
   assert.equal(calls,2);assert.match(await page.locator('#qText').innerText(),/Adapted 1/);await page.locator('#nextBtn').click();assert.match(await page.locator('#qText').innerText(),/Adapted 2/);await page.locator('#showAnswerBtn').click();assert.match(await page.locator('#feedback').innerText(),/已显示答案/);
+});
+
+test('stored explanations and AI results remain independent', async t => {
+  const page = await pageFor(t);
+  await upload(page, [q(1,{explanation:'Original note',simpleExplanation:'Original short note'}),q(2)]);
+  await settings(page);
+  let calls = 0;
+  await page.route('https://audit-model.test/v1/chat/completions', route => {
+    calls++;
+    return route.fulfill({json:{choices:[{message:{content:'Generated '+calls}}]}});
+  });
+  await page.click('#showAnswerBtn');
+  assert.equal(calls,0);
+  assert.match(await page.innerText('#explanationText'),/Original note/);
+  await page.click('#aiExplainBtn');
+  await page.waitForSelector('#aiAnalysis:has-text("Generated 1")');
+  await page.click('#aiSimplifyBtn');
+  await page.waitForSelector('#aiCorrection:has-text("Generated 2")');
+  assert.match(await page.innerText('#aiAnalysis'),/Generated 1/);
+  assert.match(await page.innerText('#explanationText'),/Original note/);
+  await page.click('#nextBtn');
+  const saved = await page.evaluate(()=>JSON.parse(localStorage.getItem('shuatitong_state')).questions[0]);
+  assert.equal(saved.explanation,'Original note');
+  assert.equal(saved.simpleExplanation,'Original short note');
+  assert.equal(await page.textContent('#aiResult').then(s=>s.trim()),'');
+});
+test('wrong-answer retry clears search, keeps the queue stable and replaces prior scores once',async t=>{
+  const p=await pageFor(t);
+  await upload(p,[q(1),q(2)]);
+  await p.click('#showAnswerBtn');await p.click('#nextBtn');await p.click('#showAnswerBtn');
+  await p.fill('#searchInput','nothing matches');
+  await p.click('[data-tab=errorbook]');
+  assert.equal(await p.isVisible('.bottom-bar'),false);
+  await p.click('#redoWrongBtn');
+  await p.waitForTimeout(200);
+  assert.equal(await p.inputValue('#searchInput'),'');
+  assert.equal(await p.isVisible('#feedback'),false);
+  await p.locator('.option').filter({hasText:'Alpha'}).click();
+  await p.click('#nextBtn');
+  assert.match(await p.innerText('#qText'),/Question 2/);
+  assert.equal(await p.innerText('#wrongCount'),'1');
+  assert.equal(await p.innerText('#correctCount'),'1');
+  await p.locator('.option').filter({hasText:'Alpha'}).click();
+  assert.equal(await p.innerText('#wrongCount'),'0');
+  assert.equal(await p.textContent('#errorCount'),'0');
+});
+test('exam result backdrop, finish and graded review all return to practice',async t=>{
+  const p=await pageFor(t);
+  await upload(p,[q(1)]);
+  let count=0;
+  for(const mode of ['backdrop','finish','review','escape']){
+    await p.click('#examBtn');await p.click('#examStartBtn');
+    await p.locator('.option').first().click();
+    await p.click('#submitExamBtn');await p.waitForSelector('#examResultExitBtn');
+    if(mode==='backdrop')await p.mouse.click(2,3);
+    if(mode==='finish')await p.click('#examResultExitBtn');
+    if(mode==='escape')await p.keyboard.press('Escape');
+    if(mode==='review'){await p.click('#examResultReviewBtn');await p.click('#exitExamBtn')}
+    assert.equal(await p.isVisible('#examBanner'),false);
+    assert.equal(await p.isVisible('#filterBar'),true);
+    assert.equal(await p.isVisible('#aiExplainBtn'),true);
+    assert.equal(await p.locator('.exam-history-item').count(),++count);
+  }
+});
+test('skin preference, author draft and AI conversion consent',async t=>{
+  const p=await pageFor(t);
+  await p.click('#themeBtn');await p.click('[data-skin="mint"].skin-option');
+  await p.reload({waitUntil:'networkidle'});
+  assert.equal(await p.getAttribute('html','data-skin'),'mint');
+  await p.click('#uploadArea a[data-contact]');await p.fill('#contactForm input','student@example.com');
+  await p.fill('#contactForm textarea','题库建议 & <b>test</b>');
+  await p.click('#contactForm button');
+  const draft=new URL(await p.getAttribute('#openDraft','href'));
+  assert.equal(draft.protocol,'mailto:');
+  assert.match(draft.searchParams.get('body'),/student@example.com/);
+  assert.match(draft.searchParams.get('body'),/题库建议 & <b>test<\/b>/);
+  assert.equal(await p.locator('#contactAuthor pre b').count(),0);
+  await p.keyboard.press('Escape');
+  let calls=0;
+  await p.route('https://audit-model.test/v1/chat/completions',r=>{
+    calls++;
+    assert.equal(r.request().postDataJSON().messages[1].content,'quiz');
+    return r.fulfill({json:{choices:[{message:{content:JSON.stringify({questions:[q(23)],pending:[]})}}]}});
+  });
+  await p.click('#skillBtn');await p.fill('#source','quiz');await p.click('#configure');
+  await p.fill('#apiBaseUrl','https://audit-model.test/v1');await p.fill('#apiKeyInput','test-key');
+  await p.check('#modelCustomToggle');await p.fill('#apiModelCustom','audit');await p.click('#settingsSaveBtn');
+  await p.click('#check');assert(await p.isDisabled('#send'));assert.equal(calls,0);
+  await p.check('#consent');await p.click('#back');await p.click('#check');
+  assert(await p.isDisabled('#send'));assert.equal(calls,0);
+  await p.check('#consent');await p.click('#send');await p.click('#apply');
+  assert.equal(calls,1);assert.match(await p.innerText('#qText'),/Question 23/);
 });

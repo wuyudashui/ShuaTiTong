@@ -28,7 +28,7 @@ button{cursor:pointer;font-size:.875rem;border:1px solid var(--border);border-ra
   <div class="header-actions">
     <button id="questionPoolBtn" class="btn-sm btn-outline">题库池</button>
     <a id="appDownloadBtn" class="btn-sm btn-outline app-download" href="https://github.com/wuyudashui/ShuaTiTong/releases/download/android-latest/shuatitong.apk">下载 APP</a>
-    <button class="theme-btn" id="themeBtn" title="切换主题"><span class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+    <button class="theme-btn" id="themeBtn" title="切换皮肤" aria-haspopup="dialog"><span class="svg-icon"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M12 2C-1 2-1 22 12 22C18 22 11 15 17 15C25 15 23 2 12 2ZM7 10h.5M11 6.8h.5M16 8h.5M7 15h.5"/></svg></span>皮肤</button>
     <button id="settingsBtn" class="btn-sm btn-outline" title="AI 解析设置"><span class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
     <button id="examBtn" class="btn-sm btn-outline" title="模拟考试"><span class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>模拟考</button>
     <button id="resetProgressBtn" class="btn-sm btn-outline" title="重置答题进度"><span class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>重置</button>
@@ -47,8 +47,8 @@ button{cursor:pointer;font-size:.875rem;border:1px solid var(--border);border-ra
       <button class="btn-primary"><span class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>导入本地题库</button>
       <input type="file" id="fileInput" accept=".json,application/json">
     </div>
-    <p>已加载 <strong id="fileStatus">0</strong> 道题目 · 仅支持 JSON 题库</p><span class="upload-local-note">仅在本机使用，不会发布到公共题库池</span>
-    <p class="upload-preprocess-note">其他格式请先让 AI 使用配套 <a href="https://github.com/wuyudashui/ShuaTiTong/tree/main/skills/shuatitong-any2json" target="_blank" rel="noopener">shuatitong-any2json 技能</a> 转换为 JSON，或联系 <a href="mailto:2442078047@qq.com">2442078047@qq.com</a> 协助处理。</p>
+    <p>已加载 <strong id="fileStatus">0</strong> 道题目 · JSON 可直接导入</p><span class="upload-local-note">仅在本机使用，不会发布到公共题库池</span>
+    <p class="upload-preprocess-note"><button id="skillBtn" class="btn-sm btn-outline">资料转题库</button>　内置 <a href="https://github.com/wuyudashui/ShuaTiTong/tree/main/skills/shuatitong-any2json" target="_blank" rel="noopener">shuatitong-any2json</a> · 可选 AI 转换，可能产生费用　<a data-contact href="mailto:2442078047@qq.com">联系作者</a></p>
   </div>
   <div class="details-row">
   <details class="recent-files" id="recentFiles" open>
@@ -113,6 +113,10 @@ button{cursor:pointer;font-size:.875rem;border:1px solid var(--border);border-ra
       <div class="feedback" id="feedback">
         <div id="feedbackResult"></div>
         <div class="exp" id="explanationText"></div>
+      </div>
+      <div id="aiResult" aria-live="polite">
+        <section id="aiAnalysis"></section>
+        <section id="aiCorrection"></section>
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import type { Question } from './types';
 import { store } from './state';
-import { formatExplanation, autoExplanation, contentBlocksToText } from './format';
+import { formatExplanation, contentBlocksToText } from './format';
 import { TYPE_LABELS } from './types';
 
 export interface FillGradeResult {
@@ -102,6 +102,9 @@ let explanationVersion = 0;
 
 export function cancelAIExplanation(): void {
   ++explanationVersion;
+  for (const id of ['aiAnalysis', 'aiCorrection', 'aiDrawerBody']) {
+    document.getElementById(id)?.replaceChildren();
+  }
   explanationRequest?.abort(); explanationRequest = null;
   store.setAILoading(false);
   for (const id of ['aiExplainBtn', 'aiSimplifyBtn']) {
@@ -114,20 +117,6 @@ export function cancelAIExplanation(): void {
 
 function isMobile(): boolean {
   return window.innerWidth <= 768;
-}
-
-/** Show AI explanation inline */
-function showExplanationInline(q: Question, content: string, label?: string): void {
-  const feedback = document.getElementById('feedback') as HTMLElement;
-  const feedbackRes = document.getElementById('feedbackResult') as HTMLElement;
-  const explanation = document.getElementById('explanationText') as HTMLElement;
-
-  feedback.classList.add('ai-exp');
-  if (!feedback.classList.contains('show')) {
-    feedback.classList.add('show');
-  }
-  feedbackRes.innerHTML = label || '🤖 AI 解析';
-  explanation.innerHTML = formatExplanation(content);
 }
 
 function openDrawer(mode: 'detailed' | 'simple'): { body: HTMLElement; close: () => void } {
@@ -153,185 +142,73 @@ function openDrawer(mode: 'detailed' | 'simple'): { body: HTMLElement; close: ()
   return { body, close };
 }
 
-type DisplayTarget = { type: 'drawer'; body: HTMLElement; close: () => void } | { type: 'inline' };
+async function requestExplanation(q: Question, simple: boolean, signal: AbortSignal): Promise<string> {
+  const { apiKey, apiBaseUrl, apiModel } = store.getApiConfig(store.aiSettings.modelForAI || 'remote');
+  if (!apiBaseUrl || !apiModel) return '请先在设置里填写 API 地址和模型。未发起请求。';
 
-function initDisplay(mode: 'detailed' | 'simple'): DisplayTarget | null {
-  if (isMobile()) {
-    return { type: 'inline' };
-  }
-  const drawer = openDrawer(mode);
-  return { type: 'drawer', ...drawer };
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (apiKey) headers.Authorization = 'Bearer ' + apiKey;
+  const response = await fetch(apiBaseUrl.replace(/\/+$/, '') + '/chat/completions', {
+    method: 'POST', headers, signal,
+    body: JSON.stringify({
+      model: apiModel,
+      messages: [
+        { role: 'system', content: simple
+          ? '逐项纠错，简要说明每个选项或填空的判断依据。'
+          : '请用中文详细解析题目，解释答案、推理过程及常见误区。' },
+        { role: 'user', content: simple && q.type !== 'fill' ? buildSimplePrompt(q) : buildDetailedPrompt(q) },
+      ],
+      max_tokens: simple ? 512 : 2048,
+      temperature: simple ? 0.1 : 0.7,
+    }),
+  });
+  if (!response.ok) throw new Error('AI 接口请求失败');
+  const data = await response.json();
+  const content = data.choices?.[0]?.message?.content || data.response;
+  if (typeof content !== 'string' || !content.trim()) throw new Error('未返回有效内容');
+  return content.trim();
 }
 
-
-function setBtnState(id: string, loading: boolean, text: string): void {
-  const btn = document.getElementById(id) as HTMLButtonElement | null;
-  if (!btn) return;
-  btn.disabled = loading;
-  if (loading) {
-    btn.classList.add('ai-loading');
-  } else {
-    btn.classList.remove('ai-loading');
-  }
-}
-
+// The bank's explanation belongs to the answer. Neither AI action reads
+// or writes its fields, or the grade and feedback elements.
 export async function fetchAIExplanation(q: Question, simple = false): Promise<void> {
   if (store.aiLoading) return;
   store.setAILoading(true);
   const version = ++explanationVersion;
-  const controller = new AbortController(); explanationRequest = controller;
+  const controller = new AbortController();
+  explanationRequest = controller;
   const timeout = window.setTimeout(() => controller.abort(), 30000);
-  const stillCurrent = () => version === explanationVersion;
-
-  const btnId = simple ? 'aiSimplifyBtn' : 'aiExplainBtn';
-  const loadingText = simple ? '🤖 纠错中' : '🤖 解析中';
-  const doneText = simple ? '🤖 AI 纠错' : '🤖 AI 解析';
-  const label = simple ? '🤖 AI 纠错' : '🤖 AI 解析';
-  const fallbackLabel = simple ? '⚠️ AI 纠错降级' : '⚠️ AI 解析降级';
-
-  setBtnState(btnId, true, loadingText);
-
-  if (simple) {
-    // ── Simple mode: inline ──
-    if (q.simpleExplanation) {
-      window.clearTimeout(timeout); explanationRequest = null;
-      showExplanationInline(q, q.simpleExplanation, label);
-      store.setAILoading(false);
-      setBtnState(btnId, false, doneText);
-      return;
-    }
-
-    try {
-      const { apiKey, apiBaseUrl, apiModel } = store.getApiConfig(store.aiSettings.modelForAI || 'remote');
-      if (!apiBaseUrl || !apiModel) throw new Error('请先配置 AI 模型');
-      const baseUrl = apiBaseUrl.replace(/\/+$/, '');
-      const prompt = buildSimplePrompt(q);
-
-      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
-
-      const res = await fetch(`${baseUrl}/chat/completions`, {
-        signal: controller.signal,
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          model: apiModel,
-          messages: [
-            { role: 'system', content: '你是一个极简纠错助手。逐行输出每个选项的判断，不要任何开场白和总结。格式：\n✅ 选项字母: 一句话说明为什么正确\n❌ 选项字母: 一句话说明为什么错误\n填空题：\n❌ 空1: 正确答案是xxx' },
-            { role: 'user', content: prompt },
-          ],
-          max_tokens: 512,
-          temperature: 0.1,
-        }),
-      });
-
-      if (!res.ok) throw new Error(`API 请求失败 (${res.status})`);
-
-      const data = await res.json();
-      if (!stillCurrent()) return;
-      const rawContent = (
-        data.choices?.[0]?.message?.content ||
-        data.choices?.[0]?.message?.reasoning_content ||
-        data.response ||
-        ''
-      ).toString().trim();
-      if (!rawContent) {
-        console.warn('AI API 返回空内容，完整响应:', JSON.stringify(data).slice(0, 500));
-        throw new Error('AI 返回了空内容，请检查模型是否支持对话补全。');
-      }
-
-      q.simpleExplanation = rawContent;
-      showExplanationInline(q, rawContent, label);
-      store.save();
-    } catch (err: unknown) {
-      if (!stillCurrent()) return;
-      showExplanationInline(q, autoExplanation(q) + '\n\n---\n⚠️ AI 纠错暂时不可用，以上为本地参考。', fallbackLabel);
-    } finally {
-      window.clearTimeout(timeout);
-      if (stillCurrent()) { store.setAILoading(false); setBtnState(btnId, false, doneText); explanationRequest = null; }
-    }
-    return;
-  }
-
-  // ── Detailed mode ──
-  const target = initDisplay('detailed');
-
-  if (q.explanation) {
-    window.clearTimeout(timeout); explanationRequest = null;
-    const html = formatExplanation(q.explanation);
-    if (target?.type === 'drawer') {
-      target.body.innerHTML = html;
+  const btn = document.getElementById(simple ? 'aiSimplifyBtn' : 'aiExplainBtn') as HTMLButtonElement;
+  btn.disabled = true;
+  btn.classList.add('ai-loading');
+  const drawer = !simple && !isMobile() ? openDrawer('detailed') : null;
+  const panel = document.getElementById(simple ? 'aiCorrection' : 'aiAnalysis')!;
+  const show = (text: string) => {
+    if (version !== explanationVersion) return;
+    const html = formatExplanation(text);
+    if (drawer) {
+      drawer.body.innerHTML = html;
     } else {
-      showExplanationInline(q, q.explanation);
+      panel.innerHTML = '<strong>' + (simple ? 'AI 纠错' : 'AI 解析') + '</strong>' + html;
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
-    store.setAILoading(false);
-    setBtnState(btnId, false, doneText);
-    return;
-  }
-
+  };
   try {
-    const { apiKey, apiBaseUrl, apiModel } = store.getApiConfig(store.aiSettings.modelForAI || 'remote');
-    if (!apiBaseUrl || !apiModel) throw new Error('请先配置 AI 模型');
-    const baseUrl = apiBaseUrl.replace(/\/+$/, '');
-    const prompt = buildDetailedPrompt(q);
-
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
-
-    const res = await fetch(`${baseUrl}/chat/completions`, {
-      signal: controller.signal,
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model: apiModel,
-        messages: [
-          { role: 'system', content: '你是一个专业的编程课程助教，擅长用中文详细解析题目，帮助学生理解知识点。' },
-          { role: 'user', content: prompt },
-        ],
-        max_tokens: 2048,
-        temperature: 0.7,
-      }),
-    });
-
-    if (!res.ok) {
-      const err = await res.text();
-      throw new Error(`API 请求失败 (${res.status}): ${err}`);
-    }
-
-    const data = await res.json();
-    if (!stillCurrent()) return;
-    const rawContent = (
-      data.choices?.[0]?.message?.content ||
-      data.choices?.[0]?.message?.reasoning_content ||
-      data.response ||
-      ''
-    ).toString().trim();
-
-    if (!rawContent) {
-      throw new Error('AI 返回了解析内容为空，请重试或更换模型。');
-    }
-
-    q.explanation = rawContent;
-    const html = formatExplanation(rawContent);
-    if (target?.type === 'drawer') {
-      target.body.innerHTML = html;
-    } else {
-      showExplanationInline(q, rawContent);
-    }
-    store.save();
-  } catch (err: unknown) {
-    if (!stillCurrent()) return;
-    const localContent = autoExplanation(q) + '\n\n---\n⚠️ AI 解析暂时不可用，以上为本地参考。';
-    if (target?.type === 'drawer') {
-      target.body.innerHTML = formatExplanation(localContent);
-    } else {
-      showExplanationInline(q, localContent, fallbackLabel);
-    }
+    show('正在生成，请稍候…');
+    show(await requestExplanation(q, simple, controller.signal));
+  } catch {
+    show('本次 AI 请求未成功，请检查网络和模型设置。题库解析不受影响。');
   } finally {
     window.clearTimeout(timeout);
-    if (stillCurrent()) { store.setAILoading(false); setBtnState(btnId, false, doneText); explanationRequest = null; }
+    if (version === explanationVersion) {
+      store.setAILoading(false);
+      btn.disabled = false;
+      btn.classList.remove('ai-loading');
+      explanationRequest = null;
+    }
   }
 }
+
 
 function buildDetailedPrompt(q: Question): string {
   let prompt = '请为以下题目生成详细的答案解析。\n\n';

@@ -47,6 +47,7 @@ export interface AppState {
   wrongCount: number;
   answeredMap: Record<number, AnswerResult>;
   errorBook: Record<number, boolean>;
+  skin?: string;
   isDark: boolean;
   /** Question IDs to show when filterType is 'exam-review' */
   examErrorFilter: number[];

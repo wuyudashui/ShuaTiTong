@@ -166,7 +166,9 @@ export function getCurrentSectionInfo(): { label: string; idx: number; total: nu
 
 export function showExamResults(): void {
   const { exam } = store;
+  if (!exam.active || exam.graded) return;
   const result = store.gradeExam();
+  store.markExamGraded(result.details);
   const total = exam.total;
   const answered = Object.keys(exam.answers).length;
   const correct = result.correct;
@@ -224,29 +226,31 @@ export function showExamResults(): void {
       </div>
       <div class="modal-actions">
         <button id="examResultReviewBtn" class="btn-outline"><span class="svg-icon">${BOOK_OPEN}</span>逐题查看</button>
-        <button id="examResultExitBtn" class="btn-primary"><span class="svg-icon">${CHECK}</span>完成</button>
+        <button id="examResultExitBtn" class="btn-primary"><span class="svg-icon">${CHECK}</span>完成并退出</button>
       </div>
     </div>
   `;
   document.body.appendChild(overlay);
 
-  overlay.querySelector('#examResultExitBtn')?.addEventListener('click', () => {
-    store.exitExam();
+  const finish = () => {
+    if (!overlay.isConnected) return;
     overlay.remove();
-    const practiceTab = document.querySelector<HTMLElement>('[data-tab="practice"]');
-    practiceTab?.click();
+    store.exitExam();
     window.dispatchEvent(new CustomEvent('exam-exited'));
-  });
+  };
+  const exit = overlay.querySelector<HTMLButtonElement>('#examResultExitBtn')!;
+  exit.addEventListener('click', finish);
+  exit.focus();
+  overlay.addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
 
   overlay.querySelector('#examResultReviewBtn')?.addEventListener('click', () => {
     overlay.remove();
-    store.markExamGraded(result.details);
     const firstWrong = exam.questions.findIndex(q => result.details[q.id]?.isCorrect === false);
     store.setExamIndex(firstWrong >= 0 ? firstWrong : 0);
     window.dispatchEvent(new CustomEvent('exam-started'));
   });
 
   overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) overlay.remove();
+    if (e.target === overlay) finish();
   });
 }

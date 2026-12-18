@@ -1,3 +1,6 @@
+import { initContact } from './ui/contact';
+import { openImport } from './ui/importSkill';
+import './import.css';
 import './styles.css';
 import 'katex/dist/katex.min.css';
 import type { Question } from './types';
@@ -63,6 +66,44 @@ const examTypeTabs    = $('examTypeTabs');
 const submitExamBtn   = $('submitExamBtn');
 const redoBtn         = $('redoBtn');
 
+// Freeze the retry list until the user changes filters. A correct answer
+// removes a mistake from the book, but must not shift the next question.
+let retryList: Record<number, boolean> | undefined;
+const awaitingRetry = new Set<number>();
+let searchTimer: ReturnType<typeof setTimeout>;
+
+function endRetry(): void {
+  retryList = undefined;
+  awaitingRetry.clear();
+}
+
+function practiceQuestions(): Question[] {
+  const { questions, filterType, errorBook, examErrorFilter, searchQuery } = store.state;
+  return getFiltered(questions, filterType, retryList ?? errorBook, examErrorFilter, searchQuery);
+}
+
+function prepareRetry(ids: number[], batch = false): void {
+  endRetry();
+  clearTimeout(searchTimer);
+  searchInput.value = '';
+  store.update({ searchQuery: '', memorizeMode: false });
+  const toggle = $('memorizeBtn');
+  toggle.classList.remove('active');
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.lastChild!.textContent = '背题';
+  if (batch) retryList = { ...store.state.errorBook };
+  ids.forEach(id => awaitingRetry.add(id));
+}
+
+// Do not change scores merely by opening a mistake. Replace the old
+// attempt only when the user actually answers again.
+function replaceAttempt(id: number): void {
+  if (!awaitingRetry.delete(id)) return;
+  const old = store.state.answeredMap[id];
+  if (old === 'wrong') store.update({ wrongCount: Math.max(0, store.state.wrongCount - 1) });
+  if (old === 'correct') store.update({ correctCount: Math.max(0, store.state.correctCount - 1) });
+}
+
 function getCurrentQuestion(): Question | null {
   if (store.exam.active) {
     return store.exam.questions[store.exam.currentIndex] ?? null;
@@ -70,13 +111,12 @@ function getCurrentQuestion(): Question | null {
   if (store.state.filterType === 'adapted') {
     return store.adapted.questions[store.state.currentIndex] ?? null;
   }
-  const filtered = getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
-  return filtered[store.state.currentIndex] ?? null;
+  return practiceQuestions()[store.state.currentIndex] ?? null;
 }
 
-/** Return the appropriate explanation based on current AI mode */
-function getExplanation(q: Question): string {
-  return q.explanation || q.simpleExplanation || autoExplanation(q);
+function originalExplanation(q: Question): string {
+  const original = q.explanation?.trim() || q.simpleExplanation?.trim();
+  return (original ? '<strong>题库解析</strong>' : '') + formatExplanation(original || autoExplanation(q));
 }
 
 function performRedo(): void {
@@ -97,11 +137,6 @@ function performRedo(): void {
     }
 
     delete store.state.answeredMap[q.id];
-    if (store.state.errorBook[q.id]) {
-      const eb = { ...store.state.errorBook };
-      delete eb[q.id];
-      store.state.errorBook = eb;
-    }
     store.save();
   }
 
@@ -143,6 +178,7 @@ const renderConfig: RenderConfig = {
       const q = getCurrentQuestion();
       if (!q) return;
 
+      replaceAttempt(q.id);
       if (result.isCorrect) {
         store.update({ correctCount: store.state.correctCount + 1 });
         store.state.answeredMap[q.id] = 'correct';
@@ -166,7 +202,7 @@ const renderConfig: RenderConfig = {
 
       store.setAnswered(true);
       feedback.classList.add('show');
-      explanation.innerHTML = formatExplanation(getExplanation(q));
+      explanation.innerHTML = originalExplanation(q);
       redoBtn.classList.remove('hidden');
       updateStats();
       store.save();
@@ -259,7 +295,7 @@ function renderQuestion(): void {
           const correctAns = q.type === 'fill' ? gd.correct : letters('.correct, .highlight');
           feedbackRes.innerHTML = `<span class="svg-icon">${X}</span> 回答错误（你的答案：${escapeHtml(displayAns)}，正确答案：${escapeHtml(correctAns)}）`;
         }
-        explanation.innerHTML = formatExplanation(q.explanation || autoExplanation(q));
+        explanation.innerHTML = originalExplanation(q);
       }
     }
 
@@ -278,6 +314,7 @@ function renderQuestion(): void {
       <button id="exitReviewBtn" class="btn-sm" style="background:rgba(255,255,255,.2);border-color:transparent;color:#fff"><span class="svg-icon">${X}</span>退出</button>
     `;
     examBanner.querySelector('#exitReviewBtn')?.addEventListener('click', () => {
+      endRetry();
       store.exitExamErrorReview();
       setActiveFilterType('all');
       renderExamHistory();
@@ -333,7 +370,7 @@ let idx = store.state.currentIndex;
 
   // ─── Normal mode ───
   const { questions, currentIndex, answeredMap, filterType } = store.state;
-  const filtered = getFiltered(questions, filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+  const filtered = practiceQuestions();
 
   if (!questions.length || !filtered.length) {
     destroyCurrent();
@@ -398,7 +435,7 @@ let idx = store.state.currentIndex;
   dispatchRender(q, renderConfig);
 
   // Restore answered state from store
-  const prevResult = answeredMap[q.id];
+  const prevResult = awaitingRetry.has(q.id) ? undefined : answeredMap[q.id];
   if (prevResult) {
     store.setAnswered(true);
     dispatchShowAnswer(q);
@@ -410,7 +447,7 @@ let idx = store.state.currentIndex;
       feedback.classList.add('show', 'wrong');
       feedbackRes.innerHTML = `<span class="svg-icon">${X}</span> 回答错误`;
     }
-    explanation.innerHTML = formatExplanation(getExplanation(q));
+    explanation.innerHTML = originalExplanation(q);
   }
 
   // ─── Memorize mode: show answer immediately ───
@@ -419,7 +456,7 @@ let idx = store.state.currentIndex;
     dispatchShowAnswer(q);
     feedback.classList.add('show', 'correct');
     feedbackRes.innerHTML = `<span class="svg-icon">${CHECK}</span> 正确答案：${escapeHtml(q.answer)}`;
-    explanation.innerHTML = formatExplanation(getExplanation(q));
+    explanation.innerHTML = originalExplanation(q);
   }
 
   updateThumbnails();
@@ -467,7 +504,7 @@ function updateExamUI(): void {
   }
 
   examBanner.querySelector('#exitExamBtn')?.addEventListener('click', () => {
-    if (confirm('确定退出模拟考试？进度将丢失。')) {
+    if (store.exam.graded || confirm('确定退出模拟考试？未交卷的进度将丢失。')) {
       store.exitExam();
       window.dispatchEvent(new CustomEvent('exam-exited'));
     }
@@ -484,7 +521,7 @@ function updateThumbnails(): void {
     ? store.exam.questions
     : store.state.filterType === 'adapted'
       ? store.adapted.questions
-      : getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+      : practiceQuestions();
   const currentQ = store.exam.active
     ? store.exam.questions[store.exam.currentIndex]
     : (qs.length ? qs[store.state.currentIndex] : null);
@@ -536,7 +573,7 @@ function updateStats(): void {
     fileStatus.textContent = String(store.state.questions.length);
   } else {
     const { questions, currentIndex, correctCount, wrongCount, answeredMap, errorBook, filterType } = store.state;
-    const filtered = getFiltered(questions, filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+    const filtered = practiceQuestions();
     progressDisp.textContent = `${filtered.length ? currentIndex + 1 : 0}/${filtered.length}`;
     correctDisp.textContent = String(correctCount);
     wrongDisp.textContent = String(wrongCount);
@@ -560,6 +597,8 @@ function loadJSON(data: Question[], fileName?: string): void {
     return;
   }
 
+  endRetry();
+  clearTimeout(searchTimer);
   store.update({
     questions: data,
     filterType: 'all',
@@ -576,7 +615,10 @@ function loadJSON(data: Question[], fileName?: string): void {
   document.getElementById('activeBankName')!.textContent = fileName?.replace(/\.json$/i, '') || '已加载题库';
   document.getElementById('welcomePanel')!.classList.add('compact');
   // Exit exam mode on new file load
-  if (store.exam.active) store.exitExam();
+  if (store.exam.active) {
+    store.exitExam();
+    window.dispatchEvent(new Event('exam-exited'));
+  }
 
   if (fileName) {
     const name = fileName.replace(/\.json$/i, '');
@@ -588,6 +630,7 @@ function loadJSON(data: Question[], fileName?: string): void {
   }
 
   setActiveFilterType('all');
+  tabBar.querySelector<HTMLElement>('[data-tab=practice]')?.click();
   uploadArea.classList.add('collapsed');
   updateUI();
   store.save();
@@ -599,9 +642,11 @@ function setActiveFilterType(type: string): void {
   );
 }
 
+$('skillBtn').addEventListener('click', () => openImport(loadJSON));
+
 async function handleFileUpload(file: File): Promise<void> {
   if (!/\.json$/i.test(file.name)) {
-    alert('仅支持 JSON 题库。其他格式请先让 AI 使用配套 shuatitong-any2json 技能转换，或联系 2442078047@qq.com 协助处理。');
+    openImport(loadJSON, file);
     return;
   }
   try {
@@ -666,8 +711,12 @@ recentList.addEventListener('click', e => {
 resetBtn.addEventListener('click', () => {
   if (!store.state.questions.length) return;
   if (!confirm('重置后将清除所有答题进度，确定继续？')) return;
-  if (store.exam.active) store.exitExam();
+  if (store.exam.active) {
+    store.exitExam();
+    window.dispatchEvent(new Event('exam-exited'));
+  }
   if (store.state.filterType === 'exam-review') store.exitExamErrorReview();
+  endRetry();
   store.update({ correctCount: 0, wrongCount: 0, answeredMap: {}, errorBook: {}, currentIndex: 0 });
   store.setAnswered(false);
   updateUI();
@@ -677,7 +726,8 @@ resetBtn.addEventListener('click', () => {
 // ─── Filter chips ───
 function handleFilterClick(t: string): void {
   if (store.exam.active) return;
-  if (t === store.state.filterType) return;
+  if (t === store.state.filterType && !retryList) return;
+  endRetry();
   if (store.state.filterType === 'exam-review') store.exitExamErrorReview();
   store.update({ filterType: t as typeof store.state.filterType, currentIndex: 0 });
   setActiveFilterType(t);
@@ -698,9 +748,12 @@ tabBar.addEventListener('click', e => {
   tabBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   const tab = btn.dataset.tab;
+  document.body.classList.toggle('viewing-errors', tab === 'errorbook');
   practiceView.classList.toggle('hidden', tab !== 'practice');
   errorView.classList.toggle('hidden', tab !== 'errorbook');
   if (tab === 'errorbook') {
+    cancelAIExplanation();
+    if (autoNextTimer) clearTimeout(autoNextTimer);
     errorView.innerHTML = renderErrorBook(
       store.state.errorBook,
       store.state.questions,
@@ -708,6 +761,7 @@ tabBar.addEventListener('click', e => {
     const redoBtn = errorView.querySelector('#redoWrongBtn');
     if (redoBtn) {
       redoBtn.addEventListener('click', () => {
+        prepareRetry(Object.keys(store.state.errorBook).map(Number), true);
         store.update({ filterType: 'wrong', currentIndex: 0 });
         setActiveFilterType('wrong');
         const practiceTab = tabBar.querySelector('[data-tab="practice"]') as HTMLElement;
@@ -717,6 +771,7 @@ tabBar.addEventListener('click', e => {
       });
     }
     bindErrorBookClicks(errorView, store.state.questions, (q) => {
+      prepareRetry([q.id]);
       store.update({ filterType: 'all' });
       const idx = store.state.questions.findIndex(qq => qq.id === q.id);
       store.update({ currentIndex: idx >= 0 ? idx : 0 });
@@ -750,7 +805,7 @@ nextBtn.addEventListener('click', () => {
       renderQuestion();
     }
   } else {
-    const filtered = store.state.filterType === 'adapted' ? store.adapted.questions : getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+    const filtered = store.state.filterType === 'adapted' ? store.adapted.questions : practiceQuestions();
     if (store.state.currentIndex < filtered.length - 1) {
       store.update({ currentIndex: store.state.currentIndex + 1 });
       renderQuestion();
@@ -761,7 +816,7 @@ nextBtn.addEventListener('click', () => {
 
 randomBtn.addEventListener('click', () => {
   if (store.exam.active) return;
-  const filtered = store.state.filterType === 'adapted' ? store.adapted.questions : getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+  const filtered = store.state.filterType === 'adapted' ? store.adapted.questions : practiceQuestions();
   if (filtered.length < 2) return;
   let idx: number;
   do { idx = Math.floor(Math.random() * filtered.length); } while (idx === store.state.currentIndex);
@@ -776,6 +831,7 @@ showAnsBtn.addEventListener('click', () => {
   const q = getCurrentQuestion();
   if (!q) return;
   if (store.answered) return;
+  replaceAttempt(q.id);
   store.setAnswered(true);
   store.update({ wrongCount: store.state.wrongCount + 1 });
   store.state.answeredMap[q.id] = 'wrong';
@@ -783,16 +839,18 @@ showAnsBtn.addEventListener('click', () => {
   optContainer.querySelectorAll('.option').forEach(el => el.classList.add('disabled'));
   dispatchShowAnswer(q);
   feedback.classList.add('show', 'wrong');
-  feedbackRes.innerHTML = `<span class="svg-icon">${EYE}</span> 已显示答案（正确答案：${escapeHtml(q.answer)}）`;
-  explanation.innerHTML = formatExplanation(getExplanation(q));
+  feedbackRes.innerHTML = `<span class="svg-icon">${EYE}</span> ${q.type === 'fill' ? '已显示答案' : '已显示答案（正确答案：' + escapeHtml(q.answer) + '）'}`;
+  explanation.innerHTML = originalExplanation(q);
   updateStats();
   store.save();
   redoBtn.classList.remove('hidden');
+  feedback.scrollIntoView({ block: 'nearest' });
 });
 
 // ─── Exam button ───
 examBtn.addEventListener('click', () => {
-  const qs = getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+  if (store.exam.active) return;
+  const qs = practiceQuestions();
   showExamSetup(qs);
 });
 
@@ -813,8 +871,7 @@ submitExamBtn.addEventListener('click', () => {
 function getCurrentForAI(): Question | null {
   if (store.exam.active) return null;
   if (store.state.filterType === 'adapted') return store.adapted.questions[store.state.currentIndex] ?? null;
-  const filtered = getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
-  return filtered[store.state.currentIndex] ?? null;
+  return practiceQuestions()[store.state.currentIndex] ?? null;
 }
 
 aiExplainBtn.addEventListener('click', () => {
@@ -830,6 +887,7 @@ aiSimplifyBtn.addEventListener('click', () => {
 // ─── Keyboard shortcuts ───
 document.addEventListener('keydown', e => {
   const target = e.target as HTMLElement;
+  if (document.querySelector('dialog[open]') || document.body.classList.contains('viewing-errors')) return;
   if (document.querySelector('.modal-overlay:not(.hidden)')) return;
   const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable;
 
@@ -862,7 +920,6 @@ document.addEventListener('keydown', e => {
 // ─── Search input ───
 const searchInput = document.getElementById('searchInput') as HTMLInputElement;
 if (searchInput) {
-  let searchTimer: ReturnType<typeof setTimeout>;
   const doSearch = () => {
     store.update({ searchQuery: searchInput.value.trim(), currentIndex: 0 });
     renderQuestion();
@@ -886,7 +943,7 @@ if (searchInput) {
   const clear = () => { if (timer) { clearTimeout(timer); timer = null; } };
   const startSwap = () => {
     if (!store.aiSettings.devMode) return;
-    const filtered = getFiltered(store.state.questions, store.state.filterType, store.state.errorBook, store.state.examErrorFilter, store.state.searchQuery);
+    const filtered = practiceQuestions();
     if (store.exam.active || !filtered.length) return;
     timer = setTimeout(() => {
       const fromIdx = store.state.currentIndex;
@@ -955,6 +1012,8 @@ function renderExamHistory(): void {
       if (!record.bankFingerprint || record.bankFingerprint !== bankFingerprint(store.state.questions)) {
         alert('这条考试记录来自其他版本或其他题库。请先加载考试时的原题库；旧版记录只保留成绩查看。'); return;
       }
+      prepareRetry(record.wrongIds);
+      tabBar.querySelector<HTMLElement>('[data-tab=practice]')?.click();
       store.startExamErrorReview(record.wrongIds);
       renderExamHistory();
       renderQuestion();
@@ -1004,6 +1063,7 @@ function init(): void {
   try {
     initTheme(themeBtn);
   initSettings();
+  initContact();
   initQuestionPool(loadJSON);
   renderRecentFiles();
 
@@ -1147,7 +1207,7 @@ function init(): void {
     tabBar.classList.remove('hidden');
     filterBar.classList.remove('hidden');
     renderExamHistory();
-    renderQuestion();
+    updateUI();
     store.save();
   });
 

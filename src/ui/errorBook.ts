@@ -7,7 +7,7 @@ export function renderErrorBook(
   errorBook: Record<number, boolean>,
   questions: Question[],
 ): string {
-  const ids = Object.keys(errorBook);
+  const ids = questions.filter(q => errorBook[q.id]).map(q => q.id);
   if (!ids.length) {
     return `<div class="empty-state"><div class="icon"><span class="svg-icon" style="width:48px;height:48px">${CHECK}</span></div><h3>暂无错题</h3><p>继续刷题，答错的题目会自动收集在这里。</p></div>`;
   }

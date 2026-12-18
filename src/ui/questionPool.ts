@@ -26,7 +26,7 @@ export function initQuestionPool(load: (questions: Question[], name?: string) =>
     overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="appDownloadTitle">
       <h2 id="appDownloadTitle">下载 Android APP</h2>
       <p class="download-notice">新版 APP 使用固定签名，后续直接覆盖安装即可保留已保存的本地题库、学习进度和设置，无需先卸载。下载 APK 文件本身不会清除数据。</p>
-      <p class="muted">旧测试包首次升级可能提示签名冲突。遇到冲突请保留旧 APP，先联系 <a href="mailto:2442078047@qq.com">2442078047@qq.com</a> 协助迁移数据，再更换版本。</p>
+      <p class="muted">旧测试包首次升级可能提示签名冲突。遇到冲突请保留旧 APP，先<a data-contact href="mailto:2442078047@qq.com">联系作者</a> 协助迁移数据，再更换版本。</p>
       <p class="muted">网页与 APP 的本地数据不自动共享。卸载 APP 或清除应用数据仍会丢失本机记录；网站和题库更新通常无需重新安装。</p>
       <div class="modal-actions"><button id="appDownloadCancel" class="btn-outline">取消</button><a id="appDownloadConfirm" class="btn-primary app-download" href="${escapeHtml(download.href)}">了解并下载</a></div>
     </section>`;
@@ -67,7 +67,7 @@ function showQuestionPool(load: (questions: Question[], name?: string) => void):
         <label for="publishDescription">简介</label><textarea id="publishDescription" class="edit-input" rows="2"></textarea>
         <label class="checkbox-label"><input type="checkbox" id="publishOverwrite"> 更新同名题库（覆盖已有版本）</label>
         <div class="publisher-save-actions"><button id="publishSubmit" class="btn-primary" type="submit">发布到 GitHub</button><button type="button" id="publishDelete" class="btn-outline hidden">删除公共题库</button></div>
-      </form><p class="developer-note">此区域用于开发者统一管理平台公共题库。如需共同管理，请联系 <a href="mailto:2442078047@qq.com">2442078047@qq.com</a>。</p></details>` : ''}
+      </form><p class="developer-note">此区域用于开发者统一管理平台公共题库。如需共同管理，请<a data-contact href="mailto:2442078047@qq.com">联系作者</a>。</p></details>` : ''}
     </div>
   </section>`;
   document.body.appendChild(overlay);

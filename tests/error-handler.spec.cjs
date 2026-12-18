@@ -48,10 +48,10 @@ const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', 
       }
       assert.equal(await page.locator('#fileInput').getAttribute('accept'), '.json,application/json');
       assert.match(await page.locator('.upload-preprocess-note').innerText(), /shuatitong-any2json/);
-      let unsupportedMessage = '';
-      page.once('dialog', async dialog => { unsupportedMessage = dialog.message(); await dialog.dismiss(); });
       await page.locator('#fileInput').setInputFiles({name:'lecture.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:Buffer.from('unsupported')});
-      assert.match(unsupportedMessage, /仅支持 JSON/);
+      await page.waitForSelector('#importFlow #err');
+      assert.match(await page.locator('#importFlow #err').innerText(), /读取失败/);
+      await page.locator('#closeFlow').click();
       await page.locator('#appDownloadBtn').click();
       assert.match(await page.locator('#appDownloadModal').innerText(), /覆盖安装.*保留/);
       assert.match(await page.locator('#appDownloadModal').innerText(), /旧测试包.*签名冲突/);
@@ -60,7 +60,8 @@ const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', 
       // A cancelled library request must not replace the subsequently chosen bank.
       let releaseBank;
       const delayedBank = new Promise(resolve => { releaseBank = resolve; });
-      const firstBankPath = JSON.parse(await fs.readFile(path.join(root, 'question-banks/catalog.json'), 'utf8')).banks[0].path;
+      const { banks } = JSON.parse(await fs.readFile(path.join(root, 'question-banks/catalog.json'), 'utf8'));
+      const firstBankPath = banks[0].path;
       const delayPattern = `**/${firstBankPath}`;
       await page.route(delayPattern, async route => {
         await delayedBank;
@@ -73,10 +74,10 @@ const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', 
       assert.ok((await page.locator('.pool-card-content').first().boundingBox()).width > 180, 'actions do not squeeze text');
       await page.locator('[data-load="0"]').click();
       await page.locator('[data-load="2"]').click();
-      await page.waitForFunction(() => document.querySelector('#activeBankName').textContent === '示例题库');
+      await page.waitForFunction(name => document.querySelector('#activeBankName').textContent === name, banks[2].name);
       releaseBank();
       await page.waitForTimeout(100);
-      assert.equal(await page.locator('#activeBankName').innerText(), '示例题库');
+      assert.equal(await page.locator('#activeBankName').innerText(), banks[2].name);
       await page.unroute(delayPattern);
       await page.locator('#questionPoolBtn').click();
       await page.waitForSelector('.pool-card');
@@ -125,12 +126,13 @@ const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', 
       const aiText = '公式 \\(x<y\\)。\n\n\\[\\begin{bmatrix}1&2\\\\\\frac{1}{2}&4\\end{bmatrix}\\]\n\n错误 $\\notACommand{x}$\n\n```js\nconst x = "$ignored$";\n```\n<script>window.__unsafe = 1</script>';
       await page.route('https://models.example.test/v1/chat/completions', route => route.fulfill({json:{choices:[{message:{content:aiText}}]}}));
       await page.locator('#aiSimplifyBtn').click();
-      await page.waitForSelector('#explanationText .formula-fallback');
-      assert.equal(await page.locator('#explanationText .katex').count(), 2);
-      assert.equal(await page.locator('#explanationText .katex-error').count(), 0);
-      assert.equal(await page.locator('#explanationText mfrac').count(), 1);
+      await page.waitForSelector('#aiCorrection .formula-fallback');
+      assert.equal(await page.locator('#aiCorrection .katex').count(), 2);
+      assert.equal(await page.locator('#aiCorrection .katex-error').count(), 0);
+      assert.equal(await page.locator('#aiCorrection mfrac').count(), 1);
       assert.equal(await page.evaluate(() => window.__unsafe), undefined);
-      assert.match(await page.locator('#explanationText pre').innerText(), /\$ignored\$/);
+      assert.match(await page.locator('#aiCorrection pre').innerText(), /\$ignored\$/);
+      assert.equal(await page.locator('#explanationText .katex').count(), 1);
       // Developer UI and publication controls require explicit unlock; no defaults in text.
       await page.locator('#devModeBtn').click();
       assert.equal((await page.locator('.modal-overlay:visible').innerText()).includes(testPassword), false);
@@ -144,6 +146,7 @@ const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', 
       await page.locator('#poolClose').click();
       await page.locator('#devModeBtn').click();
       await page.locator('#themeBtn').click();
+      await page.locator('.skin-option[data-skin="dark"]').click();
       assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), true);
       await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === 'rgb(22, 27, 43)');
       assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(22, 27, 43)', 'dark theme must cover the page background');
