@@ -99,6 +99,20 @@
         "fill"
       ],
       "updatedAt": "2026-12-18T14:07:01.437Z"
+    },
+    {
+      "filename": "DigitalImageProcessing.json",
+      "name": "数字图像处理题库1",
+      "subject": "数字图像处理",
+      "description": "选择题与判断题（复核版）",
+      "path": "question-banks/DigitalImageProcessing.json",
+      "count": 288,
+      "types": [
+        "single",
+        "multi",
+        "judge"
+      ],
+      "updatedAt": "2026-12-18T14:09:25.682Z"
     }
   ]
 }
