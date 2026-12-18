@@ -85,6 +85,20 @@
         "judge"
       ],
       "updatedAt": "2026-10-10T08:47:52.592Z"
+    },
+    {
+      "filename": "VirtualReality.json",
+      "name": "虚拟现实技术题库",
+      "subject": "虚拟现实技术",
+      "description": "收录虚拟现实技术练习题，按原表顺序排列。",
+      "path": "question-banks/VirtualReality.json",
+      "count": 236,
+      "types": [
+        "single",
+        "multi",
+        "fill"
+      ],
+      "updatedAt": "2026-12-18T14:07:01.437Z"
     }
   ]
 }

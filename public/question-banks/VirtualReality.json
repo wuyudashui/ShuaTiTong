@@ -1,0 +1,3346 @@
+[
+  {
+    "id": 1,
+    "type": "single",
+    "question": "2016年被称为VR元年，许多虚拟现实的硬件设备如雨后春笋般被推出市场，下面的选项中，不属于该类型的设备是 _________ 。\n",
+    "options": {
+      "A": "PlayStation VR",
+      "B": "HTC VIVE",
+      "C": "PICO4",
+      "D": "Unity"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 2,
+    "type": "single",
+    "question": "关于Unity和Unreal这两个引擎，下面的描述错误的是：______",
+    "options": {
+      "A": "Unity使用C#或者Javascript语言进行编程。",
+      "B": "Unreal在低配置的硬件上也可以流畅运行，适合轻量级产品。",
+      "C": "Unity的教程和文档更多，适合于入门级开发者。",
+      "D": "Unreal的画质更加精美，其材质编辑器使用方便。"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 3,
+    "type": "single",
+    "question": "关于飞碟灵创平台，下面描述中错误的是：______。",
+    "options": {
+      "A": "该平台可以非常快速的完成一个场景漫游项目的开发。",
+      "B": "该平台支持用户以绘制路径的方式，指定人物角色的移动路径。",
+      "C": "该平台的视角运行方式有数字人和3D相机视角两种选择。",
+      "D": "该平台支持将若干张照片转换为3D模型。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 4,
+    "type": "single",
+    "question": "在Unity中，我们学到一些与声音相关的类，以下描述不正确的是______。",
+    "options": {
+      "A": "AudioSource组件用于声音的播放。",
+      "B": "AudioListener组件用于声音的动态加载。",
+      "C": "AudioClip类对应的是声音资源文件。",
+      "D": "AudioManager类用于声音的管理，它是一个单例类。"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 5,
+    "type": "single",
+    "question": "所有继承自MonoBehaviour的类，都继承了一些特殊函数，以下哪个函数不属于这种特殊函数：______。",
+    "options": {
+      "A": "OnCloseBtnClick",
+      "B": "Start",
+      "C": "Update",
+      "D": "StartCoroutine"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 6,
+    "type": "single",
+    "question": "创建Unity项目时，老师提醒大家不要勾选版本管理，下面关于版本管理的描述，错误的是：______。",
+    "options": {
+      "A": "版本管理有利于团队开发时的项目内容同步。",
+      "B": "版本管理有利于项目的不同版本的分支控制。",
+      "C": "版本管理主要用于独立开发者。",
+      "D": "版本管理可用于代码的分享。"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 7,
+    "type": "single",
+    "question": "关于Unity引擎中物体的位置坐标，下面描述中正确的是：______。",
+    "options": {
+      "A": "当一个物体没有父物体时，它的世界坐标和局部坐标是不同的值。",
+      "B": "选中一个物体，右边属性面板中显示的坐标，永远是该物体的世界坐标。",
+      "C": "一个物体的世界坐标和局部坐标，永远不可能是一样的值。",
+      "D": "一个物体的世界坐标是(0,0,0)时，表示该物体处于当前场景的原点。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 8,
+    "type": "single",
+    "question": "我们可以通过一些快捷方式，实现对场景视图中的游戏物体的三维变换操作，下面关于这些操作的描述，正确的是：______。",
+    "options": {
+      "A": "按w键，会在选中物体上出现3个圆环，借此可以旋转该物体。",
+      "B": "按e键，会在选中物体上出现3根线段，借此可以缩放该物体。",
+      "C": "按r键，会在选中物体上出现3个箭头，借此可以平移该物体。",
+      "D": "以上都不对。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 9,
+    "type": "single",
+    "question": "下面关于3D模型的组成要素，描述正确的是：______。",
+    "options": {
+      "A": "网格是3D模型的重要组成部分，其对应的英文词汇是Material。",
+      "B": "材质用于展示3D物体的材料和质地，其关键参数是三角面和顶点的数量。",
+      "C": "贴图是依附于材质存在的图片，通常用于对材质效果的补充。",
+      "D": "图集又名着色器，它是用程序实现的一种材质效果。"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 10,
+    "type": "single",
+    "question": "关于3D人物角色及其动作，下面描述中错误的是：______。",
+    "options": {
+      "A": "动画控制器的英文名是Animator Controller，它是一个组件。",
+      "B": "在Unity中，人物角色依靠Animator组件，来实现其动作的播放和基本控制。",
+      "C": "3D人物角色都有一个基模，这个基模通常呈现一个T字型(人物的双手平伸)，这又称之为T-Pos。",
+      "D": "我们可以通过动画控制器，实现人物动画的切换。"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 11,
+    "type": "single",
+    "question": "任务管理器是总控制器，一般以单例的形式存在，下面关于它包含的功能，错误的是：______。",
+    "options": {
+      "A": "提供公共接口，获得当前任务的信息。",
+      "B": "初始化当前任务的实例。",
+      "C": "记录任务是否被玩家接受。",
+      "D": "当前任务完成时，通知MainPanel，在任务按钮下加小红点，提示用户。"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 12,
+    "type": "single",
+    "question": "任务界面中，奖励部分的制作是最复杂的。下面关于奖励项相关的知识点，错误的是：______。",
+    "options": {
+      "A": "奖励项的排列，是由GridLayoutGroup组件来完成的。",
+      "B": "每一个奖励项都是由父物体(背景图片)、作为子物体的前景图片和文本框组成的。",
+      "C": "奖励项模版做好后，要将其设置为未激活状态。",
+      "D": "奖励项上需要挂一个名为AwardItem的组件，该组件的作用就是根据需要，复制若干个奖励项，呈现在任务界面中。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 13,
+    "type": "single",
+    "question": "Unity支持一些常用的声音文件格式，下面的文件格式错误的是：______。",
+    "options": {
+      "A": "mp3",
+      "B": "wmv",
+      "C": "ogg",
+      "D": "以上都不是"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 14,
+    "type": "single",
+    "question": "对于Unity项目中的图片，下面描述错误的是：______。",
+    "options": {
+      "A": "当图片的纹理类型被设置为默认类型时，该图片的分辨率必然是2的次方。",
+      "B": "如果图片被用于UI界面，需要将该图片的纹理类型改为Sprite(2D和UI)。",
+      "C": "用于UI界面的图片，除非是图集，否则必须把Sprite模式设置为单一。",
+      "D": "Image图片框中的源图像属性，只能接受纹理类型被设置为默认类型的图片。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 15,
+    "type": "single",
+    "question": "下面关于按钮控制程序的代码，错误的是：______。",
+    "options": {
+      "A": "private Button btn_accept;",
+      "B": "btn_accept = transform.Find(\"btn_accept\").GetComponent<Button>();",
+      "C": "btn_accept.AddListener(OnBtnAcceptClick);",
+      "D": "void OnBtnAcceptClick (){ }"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 16,
+    "type": "single",
+    "question": "在主界面控制程序MainPanel.cs中定义了一个公有变量：public MissionPanel missionPanel;，该变量初始化的方式，是将层级面板的任务界面MissionPanel直接拖到该变量上。但实际拖拽中发现无法完成上述操作，可能的原因是：______。",
+    "options": {
+      "A": "该变量应该被定义为私有(private)的。",
+      "B": "应该将层级面板的主界面MainPanel直接拖到该变量上。",
+      "C": "应该将missionPanel这个变量定义为函数内部的局部变量。",
+      "D": "任务界面身上没有挂载MissionPanel组件。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 17,
+    "type": "single",
+    "question": "我们可以通过SetActive(true)的方法激活一个物体，该方法属于下面哪个类：______。",
+    "options": {
+      "A": "Transform",
+      "B": "GameController",
+      "C": "GameObject",
+      "D": "MainPanel"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 18,
+    "type": "single",
+    "question": "在任务数据中的奖励数据，是一种以字符串的形式保存的复杂数据。关于这些字符串及其解析的方法，下面描述中错误的是：______。",
+    "options": {
+      "A": "字符串\"1001+5\"表示奖励id为1001，数量为5。",
+      "B": "字符串\"1001+5|1002+1\"表示奖励有两项，分别是id为1001，数量为5的奖励和id为1002，数量为1的奖励。",
+      "C": "假设字符串变量为：string str=\"1001+5\";将其剥离为1001和5两个子字符串的代码是：string[] arr = str.Split('+');",
+      "D": "假设字符串变量为：string str=\"1002|3\";将其剥离为1002和3两个子字符串的代码是：string[] arr = str.Split('+');"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 19,
+    "type": "single",
+    "question": "关于Unity中的3D人物角色，下面描述中正确的是：______。",
+    "options": {
+      "A": "每一个3D人物角色的每一个动作，都有一个基模与之对应，基模是角色所有动作的基础。",
+      "B": "人物角色依靠Animator Controller组件，来实现其动作的播放和基本控制。",
+      "C": "我们可以将角色动作，直接用鼠标右键拖到动画控制器窗口。",
+      "D": "在动画控制器窗口中，从任意状态(any state)切换到非循环动画的连线，必须取消勾选“有退出时间”选项。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 20,
+    "type": "single",
+    "question": "动画控制器中有4种参数，用于动画切换的条件设置。当这些参数被用于某个动画的切换时，下面描述中正确的是：______。",
+    "options": {
+      "A": "对于Trigger型参数，我们在代码中可以通过Animator组件的GetTrigger()函数进行触发。",
+      "B": "对于Bool型参数，假如参数名为isRun，我们在代码中可以通过语句isRun = true;或isRun = false;进行人物动作的切换。",
+      "C": "对于Int型参数，假如参数名为index，我们在代码中可以通过语句index = 0;类似的赋值语句，实现人物动作的切换。",
+      "D": "对于Float型参数，假如参数名为speed，我们在代码中可以通过语句SetFloat(\"speed\",2);，实现人物动作的切换。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 21,
+    "type": "single",
+    "question": "对于Unity自带的寻路系统，假如想让场景中一个骷髅兵可以自主寻路，需要在该骷髅兵身上添加哪个组件？___________。",
+    "options": {
+      "A": "MeshAgent",
+      "B": "NavAgent",
+      "C": "NavMeshAgent",
+      "D": "NavMesh"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 22,
+    "type": "single",
+    "question": "针对人物角色进行程序设计时，我们可以采用MVC编程框架。以怪物程序为例，假设Monster.cs是控制程序，MonsterView.cs是视图程序，MonsterData.cs是数据程序，则下面描述中正确的是：______。",
+    "options": {
+      "A": "MonsterView.cs需要继承自Monster.cs。",
+      "B": "MonsterData.cs需要继承自Monster.cs。",
+      "C": "Monster.cs需要继承自MonsterData.cs。",
+      "D": "以上都不对。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 23,
+    "type": "single",
+    "question": "假设MonsterView.cs是挂在怪物身上的视图组件程序。在MonsterView.cs中，定义了一个动画组件对象private Animator _animator;，下面关于该对象的初始化，正确的书写方法是：______。",
+    "options": {
+      "A": "_animator = GetComponent<Animator>();",
+      "B": "_animator = GetComponent< >(Animator);",
+      "C": "_animator = AddComponent<Animator>();",
+      "D": "_animator = AddComponent< >(Animator);"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 24,
+    "type": "single",
+    "question": "Unity提供了一个数据配置存储类，它是一个可以用来保存大量数据的数据容器，该类的名称是：______。",
+    "options": {
+      "A": "MonoBehaviour",
+      "B": "ScriptableObject",
+      "C": "ScriptObject",
+      "D": "scriptobject"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 25,
+    "type": "single",
+    "question": "在Unity中，Resources是一个特殊的文件夹，我们可以通过Resources.Load()方法，加载该文件夹下的资源文件。假设资源的路径为path，下面关于此功能的代码，正确的是：______。",
+    "options": {
+      "A": "加载声音文件的代码是：AudioSource as = Resources.Load<AudioSource>(path);",
+      "B": "加载图片文件的代码是：Sprite sp = Resources.Load(Sprite);",
+      "C": "加载预物体文件的代码是：gameObject go = Resources.Load<gameObject>(path);",
+      "D": "加载泛型资源的代码是：T t = Resources.Load<T>(path);"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 26,
+    "type": "single",
+    "question": "什么是UI",
+    "options": {
+      "A": "用户接口",
+      "B": "用户体验",
+      "C": "用户反馈",
+      "D": "策划文档"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 27,
+    "type": "single",
+    "question": "UGUI插件的功能是：",
+    "options": {
+      "A": "制作三维地形系统的工具插件",
+      "B": "制作三维特效的工具插件",
+      "C": "制作数学类动画的工具",
+      "D": "制作用户界面的工具插件"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 28,
+    "type": "single",
+    "question": "下列关于配置表的设计，哪些是错误的？",
+    "options": {
+      "A": "英雄配置表，存储英雄相关的信息，如英雄的攻击力，防御力，名称，头像图标等。",
+      "B": "技能配置表，存储技能相关的信息，如技能的名称，伤害值，冷却时间等。",
+      "C": "金币配置表，存储玩家金币相关的信息，如金币的数量，图标，可消费的途径等。",
+      "D": "奖励配置表，存储奖励相关的信息，如奖励的道具id，道具数量，奖励图标等。"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 29,
+    "type": "single",
+    "question": "关于3D人物角色的动作控制器(Animator Controller)，以下描述正确的是：",
+    "options": {
+      "A": "Any State表示人物角色除了待机状态之外的任意状态。",
+      "B": "Entry表明人物的默认状态，它在Animator窗口中，以黄色方块表示。",
+      "C": "非默认状态一般以灰色方块表示，它们不能与默认状态连接。",
+      "D": "Trigger型的参数一般用于任意状态切换到其他状态的条件。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 30,
+    "type": "single",
+    "question": "HTC Vive的激光定位器的主要功能作用是什么？",
+    "options": {
+      "A": "检测有关对象的形态",
+      "B": "检测有关对象的位置",
+      "C": "检测有关对象的大小",
+      "D": "检测有关对象的方向和位置"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 31,
+    "type": "single",
+    "question": "以下哪款VR头戴式设备的出现，开启了VR行业的新纪元？",
+    "options": {
+      "A": "Oculus",
+      "B": "三星Gear VR",
+      "C": "HTC Vive",
+      "D": "索尼PS VR"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 32,
+    "type": "single",
+    "question": "关于Unity下载与安装，以下哪个步骤是正确的？",
+    "options": {
+      "A": "从Unity官方网站下载Unity Hub，然后通过Unity Hub下载并安装Unity编辑器。",
+      "B": "直接从Unity官方网站下载Unity编辑器，不需要Unity Hub。",
+      "C": "Unity Hub和Unity编辑器是同一个软件，不需要分别下载。",
+      "D": "Unity只能通过第三方网站下载，官方网站不提供下载服务。"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 33,
+    "type": "single",
+    "question": "Unity编辑器中，以下哪个窗口用于控制游戏对象在场景中的层级关系？",
+    "options": {
+      "A": "Project视图",
+      "B": "Hierarchy视图",
+      "C": "Scene视图",
+      "D": "Game视图"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 34,
+    "type": "single",
+    "question": "在Unity编辑器中，哪个组件允许你定义游戏对象如何响应物理引擎，例如重力和碰撞？",
+    "options": {
+      "A": "Rigidbody组件",
+      "B": "Collider组件",
+      "C": "Physics组件",
+      "D": "Transform组件"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 35,
+    "type": "single",
+    "question": "Unity编辑器中，哪个窗口用于查看和修改游戏对象的属性和组件？",
+    "options": {
+      "A": "Project窗口",
+      "B": "Console窗口",
+      "C": "Inspector窗口",
+      "D": "Animation窗口"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 36,
+    "type": "single",
+    "question": "在Unity编辑器中，如何为一个游戏对象设置Tag，以便在脚本中通过Tag来识别和区分不同的游戏对象？",
+    "options": {
+      "A": "在Hierarchy视图中，双击游戏对象，然后在Inspector视图中找到Tag下拉菜单进行设置",
+      "B": "在Project视图中，右键点击游戏对象的预制体，选择“Set Tag”来设置",
+      "C": "在Inspector视图中，直接点击游戏对象的Tag字段，并输入新的Tag名称",
+      "D": "在Hierarchy视图中，右键点击游戏对象，选择“Set Tag”来设置"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 37,
+    "type": "single",
+    "question": "在Unity中，如何实现一个脚本，使得只能对具有特定Layer名称的游戏对象进行操作？",
+    "options": {
+      "A": "使用gameObject.CompareTag(\"LayerName\")来检查游戏对象的Tag是否匹配",
+      "B": "使用gameObject.layer == LayerMask.NameToLayer(\"LayerName\")来检查游戏对象的Layer是否匹配",
+      "C": "使用gameObject.name == \"LayerName\"来检查游戏对象的名称是否匹配",
+      "D": "使用gameObject.layer == LayerMask.NameToLayer(\"Tag\")来检查游戏对象的Layer是否与Tag匹配"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 38,
+    "type": "single",
+    "question": "在基于Unity的虚拟现实项目中，以下哪项不是提高用户体验的推荐做法？",
+    "options": {
+      "A": "使用物理基础着色器（PBR）来提高材质的真实感",
+      "B": "通过增加视场角（FOV）来增强用户的沉浸感",
+      "C": "在用户界面中使用大量文字信息来提供详细指导",
+      "D": "实现平滑的运动控制和头部追踪以减少晕动症"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 39,
+    "type": "single",
+    "question": "在Unity中导入3D模型资源时，以下哪项设置是为了优化性能？",
+    "options": {
+      "A": "增加模型的顶点数以提高细节",
+      "B": "提升模型的贴图分辨率以增强视觉效果",
+      "C": "设置模型的Scale Factor以适配场景比例",
+      "D": "选择网格压缩级别以减少内存使用"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 40,
+    "type": "single",
+    "question": "在Unity中，关于光照和阴影的设置，以下哪些描述是错误的？",
+    "options": {
+      "A": "可以为每个光源单独设置阴影的类型，如硬阴影或软阴影。",
+      "B": "动态阴影（Dynamic Shadows）只能在光源移动时看到效果。",
+      "C": "光照贴图（Lightmapping）可以用于烘焙静态光源的光照信息。",
+      "D": "可以调整光源的光照范围和强度，以优化性能和视觉效果。"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 41,
+    "type": "single",
+    "question": "在Unity中，以下哪个选项是Shader的基本组成部分之一？",
+    "options": {
+      "A": "Vertex Shader（顶点着色器）",
+      "B": "Pixel Shader（像素着色器）",
+      "C": "Hull Shader（壳着色器）",
+      "D": "Domain Shader（域着色器）"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 42,
+    "type": "single",
+    "question": "在Unity中，当您想要创建一个自定义的Shader来控制材质的渲染，您应该在Shader文件中定义哪个函数来指定如何计算像素颜色？",
+    "options": {
+      "A": "void Start()",
+      "B": "void Update()",
+      "C": "fixed4 frag(v2f i) : SV_Target",
+      "D": "fixed4 vert(a2v v) : SV_Target"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 43,
+    "type": "single",
+    "question": "在Unity中，以下哪个组件用于控制游戏对象的动画状态和过渡？",
+    "options": {
+      "A": "Animator组件",
+      "B": "Animation组件",
+      "C": "Animator Controller组件",
+      "D": "Avatar组件"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 44,
+    "type": "single",
+    "question": "在Unity的UGUI系统中，哪个组件用于实现UI元素的自动布局，以确保它们在不同屏幕尺寸和分辨率下保持合适的比例和位置？",
+    "options": {
+      "A": "ScrollRect",
+      "B": "Layout Group",
+      "C": "Canvas Group",
+      "D": "Event System"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 45,
+    "type": "single",
+    "question": "在Unity的Text组件中，哪个属性用于设置文本的行间距？",
+    "options": {
+      "A": "lineSpacing",
+      "B": "fontSize",
+      "C": "font",
+      "D": "color"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 46,
+    "type": "single",
+    "question": "在Unity物理引擎中，哪个方法用于检测两个碰撞器是否接触？",
+    "options": {
+      "A": "OnTriggerEnter",
+      "B": "OnCollisionEnter",
+      "C": "OnCollisionStay",
+      "D": "OnTriggerStay"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 47,
+    "type": "single",
+    "question": "在Unity中，以下哪种方式是实现单例模式的推荐做法？",
+    "options": {
+      "A": "在类的构造函数中检查实例是否存在，如果不存在则创建一个",
+      "B": "使用静态变量和静态方法来确保只创建一个实例",
+      "C": "在Awake或Start方法中检查实例是否存在，如果不存在则创建一个",
+      "D": "通过Inspector面板手动创建和管理单例"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 48,
+    "type": "single",
+    "question": "在Unity中，协程的哪个关键字用于在每次迭代时暂停协程，直到下一帧再继续执行？",
+    "options": {
+      "A": "yield return new WaitUntil(() => condition);",
+      "B": "yield return new WaitForSeconds(1);",
+      "C": "yield return null;",
+      "D": "yield return StartCoroutine(anotherCoroutine);"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 49,
+    "type": "single",
+    "question": "我们在课程中设计的角色状态机中定义的核心状态不包括以下哪项？（ ）",
+    "options": {
+      "A": "Idle（待机）",
+      "B": "Running（跑步）",
+      "C": "Falling（坠落）",
+      "D": "Pause（暂停）"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 50,
+    "type": "single",
+    "question": "状态机中 “进入某状态” 的事件类型是？（ ）",
+    "options": {
+      "A": "OnStateEnter",
+      "B": "OnStateExit",
+      "C": "OnStateUpdate",
+      "D": "OnStateChange"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 51,
+    "type": "single",
+    "question": "动画控制器中，默认动作应设置为哪种颜色标识？（ ）",
+    "options": {
+      "A": "蓝色",
+      "B": "橘黄色",
+      "C": "绿色",
+      "D": "红色"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 52,
+    "type": "single",
+    "question": "实现动画切换的触发型参数属于哪种参数类型？（ ）",
+    "options": {
+      "A": "Float",
+      "B": "Int",
+      "C": "Bool",
+      "D": "Trigger"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 53,
+    "type": "single",
+    "question": "角色左右平移的输入轴对应的按键是？（ ）",
+    "options": {
+      "A": "W/S",
+      "B": "A/D",
+      "C": "方向键上下",
+      "D": "空格键"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 54,
+    "type": "single",
+    "question": "处理玩家键盘按键输入的函数应在哪个生命周期函数中调用？（ ）",
+    "options": {
+      "A": "Start()",
+      "B": "Update()",
+      "C": "FixedUpdate()",
+      "D": "LateUpdate()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 55,
+    "type": "single",
+    "question": "跳板碰撞检测中，用于标识跳板的是？（ ）",
+    "options": {
+      "A": "物体名称",
+      "B": "组件名称",
+      "C": "层（Layer）",
+      "D": "标签（Tag）"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 56,
+    "type": "single",
+    "question": "Trigger 型碰撞检测的核心函数是？（ ）",
+    "options": {
+      "A": "OnCollisionEnter()",
+      "B": "OnTriggerEnter()",
+      "C": "OnCollisionStay()",
+      "D": "OnTriggerExit()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 57,
+    "type": "single",
+    "question": "加速带特效的播放依赖下面哪种技术或函数？（ ）",
+    "options": {
+      "A": "Invoke函数",
+      "B": "Update函数",
+      "C": "协程函数",
+      "D": "EffectManager特效管理器"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 58,
+    "type": "single",
+    "question": "声音管理器中，播放背景音乐的组件是？（ ）",
+    "options": {
+      "A": "AudioSource",
+      "B": "AudioClip",
+      "C": "AudioListener",
+      "D": "AudioMixer"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 59,
+    "type": "single",
+    "question": "协程函数的返回值类型必须是？（ ）",
+    "options": {
+      "A": "void",
+      "B": "Ienumerable",
+      "C": "Ienumerator",
+      "D": "Coroutine"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 60,
+    "type": "single",
+    "question": "在我们制作的序列帧动画中，切换贴图的时间间隔设置为0.05秒，下面代码中，正确的是？（ ）",
+    "options": {
+      "A": "yield return new WaitForSecond(0.05f);",
+      "B": "yield return new WaitForSeconds(0.05);",
+      "C": "yield return WaitForSeconds(0.05f);",
+      "D": "yield return new WaitForSeconds(0.05f);"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 61,
+    "type": "single",
+    "question": "贴图滚动动画的核心是修改材质的哪个属性？（ ）",
+    "options": {
+      "A": "反射率",
+      "B": "偏移量（Offset）",
+      "C": "平滑度",
+      "D": "法线贴图"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 62,
+    "type": "single",
+    "question": "人形骨骼动画融合需将骨骼类型设置为？（ ）",
+    "options": {
+      "A": "Generic（通用）",
+      "B": "Humanoid（人形）",
+      "C": " Legacy（旧版）",
+      "D": "None（无）"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 63,
+    "type": "single",
+    "question": "特效管理器采用的设计模式是？（ ）",
+    "options": {
+      "A": "工厂模式",
+      "B": "观察者模式",
+      "C": "单例模式",
+      "D": "适配器模式"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 64,
+    "type": "single",
+    "question": "特效回收组件 FXRecycle 的核心功能是？（ ）",
+    "options": {
+      "A": "播放特效",
+      "B": "延迟回收特效到对象池",
+      "C": "销毁特效",
+      "D": "复制特效"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 65,
+    "type": "single",
+    "question": "漂浮文本动画使用的核心插件是？（ ）",
+    "options": {
+      "A": "iTween",
+      "B": "EasyTouch",
+      "C": "Vuforia",
+      "D": "Photon"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 66,
+    "type": "single",
+    "question": "课堂中，我们项目中UI画布和Game窗口的参考分辨率推荐设置为？（ ）",
+    "options": {
+      "A": "1280×720",
+      "B": "1080×1920",
+      "C": "1920×1080",
+      "D": "800×600"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 67,
+    "type": "single",
+    "question": "事件注销应在哪个函数中执行？（ ）",
+    "options": {
+      "A": "OnEnable()",
+      "B": "OnDisable()",
+      "C": "Start()",
+      "D": "Awake()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 68,
+    "type": "single",
+    "question": "对象池存储浮动文本框的容器类型是？（ ）",
+    "options": {
+      "A": "Array",
+      "B": "List",
+      "C": "Queue",
+      "D": "Dictionary"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 69,
+    "type": "single",
+    "question": "技能配置表的编码格式必须设置为？（ ）",
+    "options": {
+      "A": "ANSI",
+      "B": "GBK",
+      "C": "Unicode",
+      "D": "UTF-8"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 70,
+    "type": "single",
+    "question": "配置表管理器读取文本文件使用的函数是？（ ）",
+    "options": {
+      "A": "Resources.Load<TextAsset>()",
+      "B": "File.ReadAllText()",
+      "C": "PlayerPrefs.GetString()",
+      "D": "AssetDatabase.LoadAssetAtPath()"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 71,
+    "type": "single",
+    "question": "技能基类BaseSkill中，技能冷却倒计时使用的是？（ ）",
+    "options": {
+      "A": "Invoke()",
+      "B": "协程（Coroutine）",
+      "C": "Update () 计时",
+      "D": "FixedUpdate () 计时"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 72,
+    "type": "single",
+    "question": "火球技能触发后，延迟0.3秒再播放火球特效的原因是？（ ）",
+    "options": {
+      "A": "特效管理器需要延迟才能预热特效。",
+      "B": "特效延迟播放，才能确保特效重复利用时不会出错。",
+      "C": "技能有冷却时间，延迟播放特效是为了确保冷却时间不会低于0秒。",
+      "D": "技能对应的人物动作有0.3秒的前摇。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 73,
+    "type": "single",
+    "question": "关于怪物基类Monster的受伤函数，下面描述正确的是？（ ）",
+    "options": {
+      "A": "不用写成虚函数，因为怪物的受伤逻辑都是一样的，子类直接继承即可。",
+      "B": "可以写成虚函数，但是函数体保持空白，具体内容由子类书写。",
+      "C": "不用写成虚函数，函数中包含对怪物当前生命值的扣除逻辑即可，剩下的逻辑交给子类來填充。",
+      "D": "可以写成虚函数，函数中包含对是否已死亡和生命值的扣除逻辑，以及跳转死亡函数的逻辑。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 74,
+    "type": "single",
+    "question": "我们在课程中设计的角色状态机中定义的核心状态不包括以下哪项？（ ）",
+    "options": {
+      "A": "Idle（待机）",
+      "B": "Running（跑步）",
+      "C": "Falling（坠落）",
+      "D": "Pause（暂停）"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 75,
+    "type": "single",
+    "question": "状态机中 “进入某状态” 的事件类型是？（ ）",
+    "options": {
+      "A": "OnStateEnter",
+      "B": "OnStateExit",
+      "C": "OnStateUpdate",
+      "D": "OnStateChange"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 76,
+    "type": "single",
+    "question": "动画控制器中，默认动作应设置为哪种颜色标识？（ ）",
+    "options": {
+      "A": "蓝色",
+      "B": "橘黄色",
+      "C": "绿色",
+      "D": "红色"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 77,
+    "type": "single",
+    "question": "实现动画切换的触发型参数属于哪种参数类型？（ ）",
+    "options": {
+      "A": "Float",
+      "B": "Int",
+      "C": "Bool",
+      "D": "Trigger"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 78,
+    "type": "single",
+    "question": "角色左右平移的输入轴对应的按键是？（ ）",
+    "options": {
+      "A": "W/S",
+      "B": "A/D",
+      "C": "方向键上下",
+      "D": "空格键"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 79,
+    "type": "single",
+    "question": "处理玩家键盘按键输入的函数应在哪个生命周期函数中调用？（ ）",
+    "options": {
+      "A": "Start()",
+      "B": "Update()",
+      "C": "FixedUpdate()",
+      "D": "LateUpdate()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 80,
+    "type": "single",
+    "question": "跳板碰撞检测中，用于标识跳板的是？（ ）",
+    "options": {
+      "A": "物体名称",
+      "B": "组件名称",
+      "C": "层（Layer）",
+      "D": "标签（Tag）"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 81,
+    "type": "single",
+    "question": "Trigger 型碰撞检测的核心函数是？（ ）",
+    "options": {
+      "A": "OnCollisionEnter()",
+      "B": "OnTriggerEnter()",
+      "C": "OnCollisionStay()",
+      "D": "OnTriggerExit()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 82,
+    "type": "single",
+    "question": "加速带特效的播放依赖下面哪种技术或函数？（ ）",
+    "options": {
+      "A": "Invoke函数",
+      "B": "Update函数",
+      "C": "协程函数",
+      "D": "EffectManager特效管理器"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 83,
+    "type": "single",
+    "question": "声音管理器中，播放背景音乐的组件是？（ ）",
+    "options": {
+      "A": "AudioSource",
+      "B": "AudioClip",
+      "C": "AudioListener",
+      "D": "AudioMixer"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 84,
+    "type": "single",
+    "question": "协程函数的返回值类型必须是？（ ）",
+    "options": {
+      "A": "void",
+      "B": "Ienumerable",
+      "C": "Ienumerator",
+      "D": "Coroutine"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 85,
+    "type": "single",
+    "question": "在我们制作的序列帧动画中，切换贴图的时间间隔设置为0.05秒，下面代码中，正确的是？（ ）",
+    "options": {
+      "A": "yield return new WaitForSecond(0.05f);",
+      "B": "yield return new WaitForSeconds(0.05);",
+      "C": "yield return WaitForSeconds(0.05f);",
+      "D": "yield return new WaitForSeconds(0.05f);"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 86,
+    "type": "single",
+    "question": "贴图滚动动画的核心是修改材质的哪个属性？（ ）",
+    "options": {
+      "A": "反射率",
+      "B": "偏移量（Offset）",
+      "C": "平滑度",
+      "D": "法线贴图"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 87,
+    "type": "single",
+    "question": "人形骨骼动画融合需将骨骼类型设置为？（ ）",
+    "options": {
+      "A": "Generic（通用）",
+      "B": "Humanoid（人形）",
+      "C": " Legacy（旧版）",
+      "D": "None（无）"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 88,
+    "type": "single",
+    "question": "特效管理器采用的设计模式是？（ ）",
+    "options": {
+      "A": "工厂模式",
+      "B": "观察者模式",
+      "C": "单例模式",
+      "D": "适配器模式"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 89,
+    "type": "single",
+    "question": "特效回收组件 FXRecycle 的核心功能是？（ ）",
+    "options": {
+      "A": "播放特效",
+      "B": "延迟回收特效到对象池",
+      "C": "销毁特效",
+      "D": "复制特效"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 90,
+    "type": "single",
+    "question": "漂浮文本动画使用的核心插件是？（ ）",
+    "options": {
+      "A": "iTween",
+      "B": "EasyTouch",
+      "C": "Vuforia",
+      "D": "Photon"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 91,
+    "type": "single",
+    "question": "课堂中，我们项目中UI画布和Game窗口的参考分辨率推荐设置为？（ ）",
+    "options": {
+      "A": "1280×720",
+      "B": "1080×1920",
+      "C": "1920×1080",
+      "D": "800×600"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 92,
+    "type": "single",
+    "question": "事件注销应在哪个函数中执行？（ ）",
+    "options": {
+      "A": "OnEnable()",
+      "B": "OnDisable()",
+      "C": "Start()",
+      "D": "Awake()"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 93,
+    "type": "single",
+    "question": "对象池存储浮动文本框的容器类型是？（ ）",
+    "options": {
+      "A": "Array",
+      "B": "List",
+      "C": "Queue",
+      "D": "Dictionary"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 94,
+    "type": "single",
+    "question": "技能配置表的编码格式必须设置为？（ ）",
+    "options": {
+      "A": "ANSI",
+      "B": "GBK",
+      "C": "Unicode",
+      "D": "UTF-8"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 95,
+    "type": "single",
+    "question": "配置表管理器读取文本文件使用的函数是？（ ）",
+    "options": {
+      "A": "Resources.Load<TextAsset>()",
+      "B": "File.ReadAllText()",
+      "C": "PlayerPrefs.GetString()",
+      "D": "AssetDatabase.LoadAssetAtPath()"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 96,
+    "type": "single",
+    "question": "技能基类BaseSkill中，技能冷却倒计时使用的是？（ ）",
+    "options": {
+      "A": "Invoke()",
+      "B": "协程（Coroutine）",
+      "C": "Update () 计时",
+      "D": "FixedUpdate () 计时"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 97,
+    "type": "single",
+    "question": "火球技能触发后，延迟0.3秒再播放火球特效的原因是？（ ）",
+    "options": {
+      "A": "特效管理器需要延迟才能预热特效。",
+      "B": "特效延迟播放，才能确保特效重复利用时不会出错。",
+      "C": "技能有冷却时间，延迟播放特效是为了确保冷却时间不会低于0秒。",
+      "D": "技能对应的人物动作有0.3秒的前摇。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 98,
+    "type": "single",
+    "question": "关于怪物基类Monster的受伤函数，下面描述正确的是？（ ）",
+    "options": {
+      "A": "不用写成虚函数，因为怪物的受伤逻辑都是一样的，子类直接继承即可。",
+      "B": "可以写成虚函数，但是函数体保持空白，具体内容由子类书写。",
+      "C": "不用写成虚函数，函数中包含对怪物当前生命值的扣除逻辑即可，剩下的逻辑交给子类來填充。",
+      "D": "可以写成虚函数，函数中包含对是否已死亡和生命值的扣除逻辑，以及跳转死亡函数的逻辑。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 99,
+    "type": "single",
+    "question": "战斗管理器 BattleManager 的核心功能不包括？（ ）",
+    "options": {
+      "A": "创建怪物",
+      "B": "判定关卡通过",
+      "C": "播放背景音乐",
+      "D": "管理怪物列表"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 100,
+    "type": "single",
+    "question": "技能按钮冷却遮罩的填充方法设置为？（ ）",
+    "options": {
+      "A": "水平填充",
+      "B": "垂直填充",
+      "C": "Radial 360（360 度旋转填充）",
+      "D": "径向填充"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 101,
+    "type": "single",
+    "question": "角色控制器移动函数characterController.Move的参数是？（ ）",
+    "options": {
+      "A": "方向向量× 距离 × 速度值",
+      "B": "速度值 × 距离 × 时间",
+      "C": "方向向量 × 距离 × 时间",
+      "D": "方向向量 × 速度值 × 时间"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 102,
+    "type": "single",
+    "question": "动态加载资源的文件夹必须命名为？（ ）",
+    "options": {
+      "A": "Config",
+      "B": "Resources",
+      "C": "UI",
+      "D": "Audio"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 103,
+    "type": "single",
+    "question": "游戏管理器GameManager的核心作用是？（ ）",
+    "options": {
+      "A": "播放特效",
+      "B": "管理其他管理器的初始化顺序",
+      "C": "控制角色移动",
+      "D": "处理碰撞检测"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 104,
+    "type": "single",
+    "question": "在Unity中，若希望通过关闭渲染组件的方式隐藏一个3D物体，同时又要保留它阻挡角色通行的功能，正确的做法是______。",
+    "options": {
+      "A": "取消该物体Mesh Renderer组件的勾选，保留其碰撞器组件",
+      "B": "删除该物体的碰撞器组件",
+      "C": "取消该物体在Inspector中名字旁边的勾选框",
+      "D": "将该物体的缩放设置为0"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 105,
+    "type": "single",
+    "question": "导入Unity项目中的每个文件或文件夹，都会生成一个几乎同名、扩展名为.meta的文件，它的作用是______。",
+    "options": {
+      "A": "压缩该文件的体积",
+      "B": "自动备份该文件",
+      "C": "记录该文件的元数据（关键信息）",
+      "D": "把该文件转换为图片"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 106,
+    "type": "single",
+    "question": "Console控制台窗口中，表示警告信息、程序仍能运行但可能有隐患的颜色是______。",
+    "options": {
+      "A": "白色",
+      "B": "黄色",
+      "C": "红色",
+      "D": "蓝色"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 107,
+    "type": "single",
+    "question": "关于URP/Unlit着色器，下面描述正确的是______。",
+    "options": {
+      "A": "接受光照，能自动产生真实阴影",
+      "B": "只能用于UI图片，不能用于3D物体",
+      "C": "必须配合法线贴图才能正常显示",
+      "D": "不接受光照，能节约显卡计算资源，适合低端手机游戏"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 108,
+    "type": "single",
+    "question": "在URP/Lit这个着色器名称中，Lit一词的含义是______。",
+    "options": {
+      "A": "接受光照",
+      "B": "不接受光照",
+      "C": "显示文字",
+      "D": "线性贴图"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 109,
+    "type": "single",
+    "question": "法线贴图中，每个像素保存的是基础贴图中对应模型点或面的______。",
+    "options": {
+      "A": "高度值",
+      "B": "UV坐标",
+      "C": "法线方向",
+      "D": "物体颜色"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 110,
+    "type": "single",
+    "question": "在Unity中用四元素（Quaternion）表示方向，相对于欧拉角的主要优点是______。",
+    "options": {
+      "A": "只能用三个变量表示方向",
+      "B": "可以避免欧拉角的万向锁等问题",
+      "C": "计算速度一定比欧拉角慢",
+      "D": "不能用于物体旋转"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 111,
+    "type": "single",
+    "question": "UV坐标在3D模型中的作用是______。",
+    "options": {
+      "A": "描述物体的旋转角度",
+      "B": "描述摄像机的投影方式",
+      "C": "描述音频的播放速度",
+      "D": "描述贴图如何展开并映射到3D模型表面"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 112,
+    "type": "single",
+    "question": "FBX格式在Unity项目中的定位是______。",
+    "options": {
+      "A": "三维软件导出3D模型时使用的通用格式，所有游戏引擎都支持",
+      "B": "Unity专用的场景文件格式",
+      "C": "一种UI图片格式",
+      "D": "一种音频压缩格式"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 113,
+    "type": "single",
+    "question": "Game窗口中设置的分辨率，其主要作用是______。",
+    "options": {
+      "A": "改变显示器本身的物理分辨率",
+      "B": "修改摄像机的投影模式",
+      "C": "模拟项目打包后在目标设备上运行的显示效果",
+      "D": "设定场景文件的大小"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 114,
+    "type": "single",
+    "question": "FPS（Frame Per Second）的含义是______。",
+    "options": {
+      "A": "每秒钟脚本编译的次数",
+      "B": "每秒钟画面刷新的次数",
+      "C": "每帧渲染的耗时（单位为秒）",
+      "D": "场景中游戏物体的数量"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 115,
+    "type": "single",
+    "question": "希望摄像机的观察视角与当前场景窗口视角保持一致，应选择的操作是______。",
+    "options": {
+      "A": "选中摄像机后按Ctrl+D",
+      "B": "把摄像机的Tag设置为MainCamera",
+      "C": "修改摄像机的Depth属性",
+      "D": "选中摄像机，选择游戏对象菜单->对齐视图"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 116,
+    "type": "single",
+    "question": "关于Awake函数，下面描述正确的是______。",
+    "options": {
+      "A": "在游戏物体被激活瞬间自动执行，且终生只执行一次，常用于变量初始化",
+      "B": "每帧执行一次",
+      "C": "只有点击按钮时才会执行",
+      "D": "每次物体被隐藏时执行"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 117,
+    "type": "single",
+    "question": "关于Update函数，下面描述正确的是______。",
+    "options": {
+      "A": "终生只执行一次",
+      "B": "只在物体被销毁时执行",
+      "C": "游戏物体激活后每一帧都会运行一次，常用于与时间相关的循环计算",
+      "D": "只在播放开始前执行一次"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 118,
+    "type": "single",
+    "question": "在transform.Rotate(x, y, z)函数中，第二个参数控制的是______。",
+    "options": {
+      "A": "绕x轴旋转的角度",
+      "B": "绕y轴旋转的角度",
+      "C": "绕z轴旋转的角度",
+      "D": "物体移动的距离"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 119,
+    "type": "single",
+    "question": "关于POT（2的次方分辨率）图片，下面描述正确的是______。",
+    "options": {
+      "A": "分辨率一定是1920*1080",
+      "B": "不能用作3D模型的贴图",
+      "C": "一定带有透明通道",
+      "D": "相比非2的次方分辨率图片有数倍压缩率，可节省存储空间"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 120,
+    "type": "single",
+    "question": "关于图集（Atlas），下面描述正确的是______。",
+    "options": {
+      "A": "把多张UI图片合成一张2的次方分辨率的图片，以节约内存",
+      "B": "把多张图片压缩成音频文件",
+      "C": "一种特殊的3D模型格式",
+      "D": "一种脚本文件的集合"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 121,
+    "type": "single",
+    "question": "如果误删了层级面板中的EventSystem空物体，最可能的后果是______。",
+    "options": {
+      "A": "场景中的3D物体无法渲染",
+      "B": "摄像机无法移动",
+      "C": "按钮的点击等行为无法执行",
+      "D": "脚本无法编译"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 122,
+    "type": "single",
+    "question": "在Unity的UI制作中，关于层级面板中UI元素的排列顺序，下面描述正确的是______。",
+    "options": {
+      "A": "越靠上的UI元素渲染优先级越高",
+      "B": "越靠下的UI元素渲染优先级越高，会遮挡上面的元素",
+      "C": "排列顺序与渲染优先级无关",
+      "D": "只有最上面的UI元素会被渲染"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 123,
+    "type": "single",
+    "question": "在TextMeshPro中创建字体资产（SDF）后，把atlas宽高设置为2048，其主要目的是______。",
+    "options": {
+      "A": "改变字体的颜色",
+      "B": "减小字体文件的大小",
+      "C": "让字体只支持英文",
+      "D": "提高字体资产图片的分辨率，避免出现部分中文无法显示的bug"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 124,
+    "type": "single",
+    "question": "在按钮的过渡（Transition）属性中，若希望不使用按钮自带的高亮或颜色变化效果，而改用自己实现的动画效果，应把该属性设置为______。",
+    "options": {
+      "A": "无（None）",
+      "B": "颜色（Color Tint）",
+      "C": "精灵交换（Sprite Swap）",
+      "D": "动画（Animation）"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 125,
+    "type": "single",
+    "question": "编辑UI窗口时，强调缩放UI元素必须使用矩形工具而不能使用缩放工具，其主要原因是______。",
+    "options": {
+      "A": "缩放工具只能用于3D物体",
+      "B": "矩形工具的运算速度更快",
+      "C": "使用缩放工具会导致UI窗口无法正常显示",
+      "D": "缩放工具会删除UI元素"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 126,
+    "type": "single",
+    "question": "在Sprite编辑器中用绿线把图片切割成三宫格或九宫格，其主要应用场景是______。",
+    "options": {
+      "A": "把图片转换为音频",
+      "B": "制作按钮、进度条背景等需要拉伸而保持边角不变的图片",
+      "C": "增加图片的分辨率",
+      "D": "删除图片中的透明通道"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 127,
+    "type": "single",
+    "question": "制作进度条时，进度条前景图片框的图像类型通常设置为“填充”，并把填充方法设置为______，使其随数值横向增长。",
+    "options": {
+      "A": "水平",
+      "B": "垂直",
+      "C": "径向360度",
+      "D": "简单"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 128,
+    "type": "single",
+    "question": "关于协程的启动与停止，下面描述正确的是______。",
+    "options": {
+      "A": "两种启动方式都可以用StopCoroutine(\"函数名\")停止",
+      "B": "协程一旦启动就无法停止",
+      "C": "StopAllCoroutines只能停止一个协程",
+      "D": "以字符串形式启动的可用StopCoroutine(\"函数名\")停止，以函数引用形式启动的只能用StopAllCoroutines停止"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 129,
+    "type": "multi",
+    "question": "关于游戏引擎的坐标体系，下面正确的是：______。",
+    "options": {
+      "A": "Unity引擎采用左手坐标系，遵循左手法则。",
+      "B": "Unreal引擎采用右手坐标系，遵循右手法则。",
+      "C": "在左手法则中，大拇指代表的是Z轴的正方向。",
+      "D": "在右手法则中，大拇指代表的是X轴的正方向。"
+    },
+    "answer": "AD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 130,
+    "type": "multi",
+    "question": "虚拟现实项目的开发，要想最终实现屏幕自适应的效果，需要进行的设置是：______。",
+    "options": {
+      "A": "将游戏窗口的分别率设置为1920*1080。",
+      "B": "将游戏窗口的分别率设置为Free Aspect。",
+      "C": "将画布的Canvas Scaler组件的UI缩放模式设置为屏幕大小缩放。",
+      "D": "将画布的Canvas Scaler组件的参考分辨率设置为1920*1080。"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 131,
+    "type": "multi",
+    "question": "关于UGUI中的图片框Image组件，下面描述正确的是：______。",
+    "options": {
+      "A": "图片框默认大小为100*100像素。",
+      "B": "当我们需要图片框的大小和图片本身的大小匹配时，可以点击该组件的“设置原生大小按钮”。",
+      "C": "在层级面板中，上面的图片框会覆盖下面的图片框。",
+      "D": "Image组件和Button组件在同一个游戏物体上不能共存。"
+    },
+    "answer": "AB",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 132,
+    "type": "multi",
+    "question": "在主界面控制程序MainPanel.cs中，对于按钮控制程序的设计，包含的步骤是：______。",
+    "options": {
+      "A": "按钮变量的定义。",
+      "B": "按钮变量的初始化。",
+      "C": "按钮点击事件响应函数的注册。",
+      "D": "响应函数的定义。"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 133,
+    "type": "multi",
+    "question": "动画控制器中有4种用于动画切换的参数可供选择，关于这些参数的描述，下面正确的是：______。",
+    "options": {
+      "A": "Float型参数：用户可以通过该类型参数对应的浮点数值大小，决定动画是否切换或融合。",
+      "B": "Int型参数：用户可以使用该类型的参数，实现从当前动画到多个分支动画的切换。",
+      "C": "Bool型参数：用户可以使用该类型的参数，实现人物在三个(或以上)循环动画之间来回切换。",
+      "D": "Trigger型参数：触发型参数，用户可以使用该类型的参数，实现单向的，从当前动画切换到目标动画的行为。"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 134,
+    "type": "multi",
+    "question": "关于本课程讲述的虚拟现实项目中涉及的人物角色动画控制代码，下面正确的是(只考虑语句本身的语法和作用)：______。",
+    "options": {
+      "A": "private animator _animator;",
+      "B": "_animator = GetComponent<Animator>();",
+      "C": "_animator.AddTrigger(\"hurt\");",
+      "D": "_animator.SetBool(\"isRun\");"
+    },
+    "answer": "B",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 135,
+    "type": "multi",
+    "question": "关于动画事件的描述，下面正确的是：______。",
+    "options": {
+      "A": "动画事件用于捕获人物动画的某个瞬间。",
+      "B": "所谓动画事件接收器，就是在该人物身上的任意组件中，至少有一个和该事件同名的变量即可。",
+      "C": "如果添加了动画事件，但是却没有动画事件接收器与之对应，则Unity会在运行时播放到该动画时报错。",
+      "D": "动画事件是在动画控制器里面编辑的。"
+    },
+    "answer": "AC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 136,
+    "type": "multi",
+    "question": "关于Unity中的Resources文件夹，下面正确的是：______。",
+    "options": {
+      "A": "该文件夹下只能存放图片文件。",
+      "B": "它是一个特殊文件夹，该文件夹下的所有资源都可以通过Resources.Load()函数来动态加载。",
+      "C": "该文件夹下的资源在打包时都不会被压缩，也不会被加密。",
+      "D": "即使该文件夹下的资源从未被用过(将来也不会用到)，这些资源也会被打包到最终的包里面，导致包大小的增加。"
+    },
+    "answer": "BCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 137,
+    "type": "multi",
+    "question": "关于协程的相关概念，下面正确的是：______。",
+    "options": {
+      "A": "协程函数的返回值类型必须是IEnumerable。",
+      "B": "协程函数中必须有挂起的语句，即yield语句。",
+      "C": "通过协程，我们能实现间隔性(周期性)的功能。",
+      "D": "协程函数必须通过StartCoroutine()函数来启动。"
+    },
+    "answer": "BCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 138,
+    "type": "multi",
+    "question": "假设在Resources文件夹下有一张图片，名为icon1，如果希望通过Resources.Load方法加载该图片，下面正确的代码是：______。",
+    "options": {
+      "A": "Sprite sp = Resources.Load(\"icon1\") as Sprite;",
+      "B": "Sprite sp = Resources.Load(\"icon1\",typeof(Sprite)) as Sprite;",
+      "C": "Sprite sp = Resources.Load<Sprite>(\"icon1\");",
+      "D": "Sprite sp = Resources.Load<\"icon1\">(Sprite);"
+    },
+    "answer": "BC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 139,
+    "type": "multi",
+    "question": "Unity支持常用的声音文件格式有：______。",
+    "options": {
+      "A": "mp3",
+      "B": "ogg",
+      "C": "wav",
+      "D": "snd"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 140,
+    "type": "multi",
+    "question": "关于音源(AudioSource)组件，下面的描述正确的是：______。",
+    "options": {
+      "A": "一个游戏物体上，只能挂载一个音源组件。",
+      "B": "音源组件的loop属性用于设置声音是否循环播放。",
+      "C": "音源组件的clip属性用于设置声音是否完整播放。",
+      "D": "音源组件的Play方法用于播放对应的声音剪辑。"
+    },
+    "answer": "BD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 141,
+    "type": "multi",
+    "question": "关于组件中的Awake函数和Start函数，下列正确的是：______。",
+    "options": {
+      "A": "每当游戏物体被激活时，Awake函数就会自动执行。",
+      "B": "每当游戏物体被激活时，Start函数就会自动执行。",
+      "C": "Awake函数比Start函数先执行。",
+      "D": "Start函数比Awake函数先执行。"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 142,
+    "type": "multi",
+    "question": "ITween是一个数学类动画插件，关于该插件的静态方法MoveTo的参数列表，下面描述正确的是：______。",
+    "options": {
+      "A": "position参数用于标注移动的目标点坐标或目标对象身上的Transform组件。",
+      "B": "time参数用于设置移动动画的总时长。",
+      "C": "oncomplete参数用于设置移动动画结束后的回调函数名。",
+      "D": "oncompletetarget参数用于设置移动动画结束后的回调函数名。"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 143,
+    "type": "multi",
+    "question": "关于摄像机的投影属性，下面描述正确的是：______。",
+    "options": {
+      "A": "投影属性可以设置为透视(Perspective)，它表示摄像机的画面遵循3D世界中近大远小的规则。",
+      "B": "投影属性可以设置为正交(Orthographic)，此时，物体在镜头中的大小，不由其和摄像机的距离的远近来决定。",
+      "C": "投影属性设置为正交时，摄像机的空白区域会用另一个深度较低的摄像机的内容来填充。",
+      "D": "投影属性设置为透视的摄像机，其渲染顺序优先于投影属性设置为正交的摄像机。"
+    },
+    "answer": "AB",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 144,
+    "type": "multi",
+    "question": "使用Unity编辑器时，有一些常用的快捷方式。下面描述正确的是：______。",
+    "options": {
+      "A": "Alt+鼠标左键可以实现场景窗口中视口的平移的效果。",
+      "B": "鼠标滚轮的前后滚动，可以实现围绕选中物体旋转视口的效果。",
+      "C": "按住鼠标中键不松手，拖动鼠标，可以实现推进和拉远场景窗口视口的效果。",
+      "D": "双击层级面板中的某个对象或者选中该对象后，按F键，可以将该对象置于场景窗口的正中间。"
+    },
+    "answer": "D",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 145,
+    "type": "multi",
+    "question": "关于3D建模VR场景制作的工作流程，下面描述正确的是：______。",
+    "options": {
+      "A": "UI设计师根据策划文档进行建模，输出场景、物品等三维模型。",
+      "B": "策划人员负责制作交互界面、文字和图像等。",
+      "C": "程序员根据使用的VR交互硬件，编写代码实现交互逻辑。",
+      "D": "设计师设计场景内容、场景切换路径、UI界面里面的文案交互逻辑和场景风格。"
+    },
+    "answer": "CD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 146,
+    "type": "multi",
+    "question": "关于Unity中的寻路导航系统，下面描述中正确的是：______。",
+    "options": {
+      "A": "3D寻路有多种方法，常用的包括B*插件和Unity自带的NavMesh网格寻路系统。",
+      "B": "NavMesh系统需要在包管理器(PackageManager)中，下载AI Navigation模块才能使用。",
+      "C": "在导航窗口中，选择地形或地面，将Navigation Static勾选，将Navigation Area设置为Walkable。",
+      "D": "在导航窗口中，我们可以对场景进行烘焙，提前计算好可行走或不可行走区域，即静态的路径。"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 147,
+    "type": "multi",
+    "question": "在怪物的控制程序Monster.cs中，定义了玩家控制人物角色阿克索的对象public Transform akesuo;，_agent是怪物身上的导航寻路组件的实例，下面关于此导航寻路组件应用方法的描述中正确的是：______。",
+    "options": {
+      "A": "_agent.isStopped = true;可以使导航寻路中的怪物停止移动。",
+      "B": "_agent.isStopped = false;可以使导航寻路中的怪物停止移动。",
+      "C": "_agent.SetDestination(akesuo.position);可以让怪物移动到阿克索所在的坐标。",
+      "D": "如果玩家控制的人物角色阿克索不断在变换位置，则_agent.SetDestination (akesuo.position);无法生效，即怪物无法定位到阿克索的坐标。"
+    },
+    "answer": "AC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 148,
+    "type": "multi",
+    "question": "关于C#语言中的列表List，下面的描述中正确的是：______。",
+    "options": {
+      "A": "要想使用List，必须引入命名空间System.Collections.Generic。",
+      "B": "要想使用List，必须引入命名空间UnityEngine。",
+      "C": "定义一个字符串类型的List列表，语法是：public List(string) skillName;。",
+      "D": "假设idList是一个List列表对象，获得该列表的长度的语法是：idList.Length。"
+    },
+    "answer": "A",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 149,
+    "type": "multi",
+    "question": "Unity的动作控制器Animator Controller中，动作切换的条件有bool型条件、 _______ 型条件、 _______ 型条件和 _______型条件。",
+    "options": {
+      "A": "Trigger",
+      "B": "Float",
+      "C": "Double",
+      "D": "Int"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 150,
+    "type": "multi",
+    "question": "2016年被称为VR元年，许多虚拟现实的硬件设备如雨后春笋般被推出市场，下面的选项中，属于该类型的设备是 _________ 。",
+    "options": {
+      "A": "PlayStation VR",
+      "B": "HTC VIVE",
+      "C": "PICO4",
+      "D": "Unity"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 151,
+    "type": "multi",
+    "question": "关于Unity和Unreal这两个引擎，下面的描述正确的是：______",
+    "options": {
+      "A": "Unity使用C#或者Javascript语言进行编程。",
+      "B": "Unreal在低配置的硬件上也可以流畅运行，适合轻量级产品。",
+      "C": "Unity的教程和文档更多，适合于入门级开发者。",
+      "D": "Unreal的画质更加精美，其材质编辑器使用方便。"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 152,
+    "type": "multi",
+    "question": "在Unity中，我们学到一些与声音相关的类，以下描述正确的是______。",
+    "options": {
+      "A": "AudioSource组件用于声音的播放。",
+      "B": "AudioListener组件用于声音的动态加载。",
+      "C": "AudioClip类对应的是声音资源类型。",
+      "D": "AudioManager类用于声音的管理，它是一个单例类。"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 153,
+    "type": "multi",
+    "question": "所有继承自MonoBehaviour的类，都继承了一些特殊函数，以下哪些函数属于这种特殊函数：______。",
+    "options": {
+      "A": "StartCoroutine",
+      "B": "OnCloseBtnClick",
+      "C": "start",
+      "D": "Update"
+    },
+    "answer": "AD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 154,
+    "type": "multi",
+    "question": "创建Unity项目时，老师提醒大家不要勾选版本管理，下面关于版本管理的描述，正确的是：______。",
+    "options": {
+      "A": "版本管理有利于团队开发时的项目内容同步。",
+      "B": "版本管理有利于项目的不同版本的分支控制。",
+      "C": "版本管理主要用于独立开发者。",
+      "D": "版本管理可用于代码的分享。"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 155,
+    "type": "multi",
+    "question": "在Unity的下载与安装过程中，以下哪些步骤是必要的？",
+    "options": {
+      "A": "访问Unity官方网站并创建一个Unity账号。",
+      "B": "下载并安装Unity Hub，它用于管理Unity编辑器的不同版本。",
+      "C": "通过Unity Hub下载所需的Unity编辑器版本。",
+      "D": "安装Unity编辑器后立即重启计算机。"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 156,
+    "type": "multi",
+    "question": "在Unity编辑器中，以下哪些组件可以用来创建UI元素？",
+    "options": {
+      "A": "Button",
+      "B": "Slider",
+      "C": "Scrollbar",
+      "D": "Dropdown"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 157,
+    "type": "multi",
+    "question": "在Unity编辑器中，哪些路径用于存储不同类型的资源和数据？",
+    "options": {
+      "A": "Application.streamingAssetsPath用于存储游戏的资源文件",
+      "B": "Application.persistentDataPath用于存储持久化数据",
+      "C": "Application.temporaryCachePath用于存储临时缓存数据",
+      "D": "Application.dataPath用于存储所有的游戏数据和资源"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 158,
+    "type": "multi",
+    "question": "Unity中的Layer有什么用处，下面哪个描述是正确的？",
+    "options": {
+      "A": "Layer用于组织Hierarchy视图中的游戏对象，但不影响游戏逻辑",
+      "B": "Layer用于控制哪些游戏对象可以被射线检测（Raycasting）到，以及如何响应碰撞",
+      "C": "Layer仅用于视觉效果，使开发者能在Hierarchy视图中对游戏对象进行颜色编码",
+      "D": "Layer用于决定游戏对象是否可以被特定的摄像机渲染"
+    },
+    "answer": "BD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 159,
+    "type": "multi",
+    "question": "在策划一个基于Unity的虚拟现实项目时，以下哪些选项属于性能优化的关键考虑因素？",
+    "options": {
+      "A": "降低多边形数量以减少渲染负载",
+      "B": "使用LOD（Level of Detail）技术来管理不同距离的模型细节",
+      "C": "增加场景中的光源数量以增强环境光照效果",
+      "D": "优化纹理使用，比如使用纹理压缩和避免大尺寸纹理"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 160,
+    "type": "multi",
+    "question": "在Unity中动态加载资源的方式，以下哪些描述是正确的？",
+    "options": {
+      "A": "使用resources.load()从resources文件夹加载资源",
+      "B": "使用AssetBundle.LoadFromFileAsync()从指定路径加载AssetBundle资源",
+      "C": "使用UnityWebRequest.GetAssetBundle()从网络加载AssetBundle资源",
+      "D": "使用WWW.LoadFromCacheOrDownload()从本地或网络加载AssetBundle资源"
+    },
+    "answer": "BCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 161,
+    "type": "multi",
+    "question": "在Unity的光照系统中，以下哪些技术用于增强光照效果的真实性？",
+    "options": {
+      "A": "使用法线贴图(Normal Map)来模拟复杂的表面细节",
+      "B": "通过自发光贴图(Emission Map)实现材质的自发光效果",
+      "C": "利用环境光遮蔽(Ambient Occlusion)增强场景的深度感和细节",
+      "D": "应用屏幕空间反射(Screen Space Reflection)来模拟物体表面的反射效果"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 162,
+    "type": "multi",
+    "question": "在Unity中，关于光源类型的描述，以下哪些是正确的？",
+    "options": {
+      "A": "点光源（Point Light）可以产生柔和的阴影。",
+      "B": "聚光灯（Spotlight）的光照范围由角度决定。",
+      "C": "定向光（Directional Light）模拟远处的光源，如太阳光。",
+      "D": "区域光（Area Light）可以模拟大型光源，如窗户或霓虹灯。"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 163,
+    "type": "multi",
+    "question": "在Unity的Mecanim动画系统中，以下哪些操作可以用于优化动画性能？",
+    "options": {
+      "A": "使用Animation Window编辑动画",
+      "B": "合理使用Animation Layers",
+      "C": "减少不必要的骨骼数量",
+      "D": "避免使用大量的Animation Events"
+    },
+    "answer": "BCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 164,
+    "type": "multi",
+    "question": "在Unity的UGUI系统中，以下哪些组件是用于构建用户界面的？",
+    "options": {
+      "A": "Canvas",
+      "B": "EventSystem",
+      "C": "Image",
+      "D": "Slider"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 165,
+    "type": "multi",
+    "question": "在Unity的Image组件中，Type属性可以设置为哪些值以改变图像的填充方式？",
+    "options": {
+      "A": "Simple",
+      "B": "Sliced",
+      "C": "Tiled",
+      "D": "Filled"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 166,
+    "type": "multi",
+    "question": "在Unity的Image组件中，以下哪些属性是用来控制图像显示的？",
+    "options": {
+      "A": "sprite",
+      "B": "raycastTarget",
+      "C": "color",
+      "D": "interactable"
+    },
+    "answer": "AC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 167,
+    "type": "multi",
+    "question": "在Unity物理引擎中，哪个组件允许游戏对象受到重力影响并与其他碰撞器互动？",
+    "options": {
+      "A": "Box Collider",
+      "B": "Mesh Collider",
+      "C": "Rigidbody",
+      "D": "Physics Material"
+    },
+    "answer": "C",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 168,
+    "type": "multi",
+    "question": "在Unity中，以下哪个选项是用于存储游戏配置数据的常见方法？",
+    "options": {
+      "A": "使用ScriptableObject",
+      "B": "将数据硬编码在脚本中",
+      "C": "使用Json文件",
+      "D": "使用Unity的PlayerPrefs"
+    },
+    "answer": "AC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 169,
+    "type": "multi",
+    "question": "在Unity中实现单例模式时，以下哪些做法是正确的？",
+    "options": {
+      "A": "使用静态变量来存储单例实例",
+      "B": "将单例类的构造函数设置为私有",
+      "C": "在单例类的静态方法中返回单例实例",
+      "D": "在单例类的Awake方法中检查并创建单例实例"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 170,
+    "type": "multi",
+    "question": "在Unity中，以下哪些语句可以用来暂停协程的执行？",
+    "options": {
+      "A": "yield return null",
+      "B": "yield return 0",
+      "C": "yield break",
+      "D": "yield return new WaitUntil(() => condition)"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 171,
+    "type": "multi",
+    "question": "状态机的核心组成部分包括？（ ）",
+    "options": {
+      "A": "状态枚举定义",
+      "B": "状态事件（进入/退出/更新）",
+      "C": "状态切换函数",
+      "D": "状态对应的动画播放"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 172,
+    "type": "multi",
+    "question": "动画控制器的参数类型包括？（ ）",
+    "options": {
+      "A": " Float（浮点型）",
+      "B": " Int（整型）",
+      "C": "Bool（布尔型）",
+      "D": "Trigger（触发型）"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 173,
+    "type": "multi",
+    "question": "决定角色左右平移速度的变量有？（ ）",
+    "options": {
+      "A": "水平移动速度（sideMoveSpeed）",
+      "B": "水平移动方向向量（sideMoveDirection）",
+      "C": "重力加速度（gravity）",
+      "D": "基础速度值（baseMoveSpeed）"
+    },
+    "answer": "AB",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 174,
+    "type": "multi",
+    "question": "Trigger 型碰撞检测的触发条件包括？（ ）",
+    "options": {
+      "A": "双方必须都有刚体组件",
+      "B": "至少一方勾选“是触发器”",
+      "C": "双方都有碰撞器",
+      "D": "触发OnCollisionEnter()函数"
+    },
+    "answer": "BC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 175,
+    "type": "multi",
+    "question": "加速带相关程序的核心功能包括？（ ）",
+    "options": {
+      "A": "角色加速",
+      "B": "播放加速特效",
+      "C": "触发角色跳跃",
+      "D": "播放加速音效"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 176,
+    "type": "multi",
+    "question": "状态机的核心组成部分包括？（ ）",
+    "options": {
+      "A": "状态枚举定义",
+      "B": "状态事件（进入/退出/更新）",
+      "C": "状态切换函数",
+      "D": "状态对应的动画播放"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 177,
+    "type": "multi",
+    "question": "动画控制器的参数类型包括？（ ）",
+    "options": {
+      "A": " Float（浮点型）",
+      "B": " Int（整型）",
+      "C": "Bool（布尔型）",
+      "D": "Trigger（触发型）"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 178,
+    "type": "multi",
+    "question": "决定角色左右平移速度的变量有？（ ）",
+    "options": {
+      "A": "水平移动速度（sideMoveSpeed）",
+      "B": "水平移动方向向量（sideMoveDirection）",
+      "C": "重力加速度（gravity）",
+      "D": "基础速度值（baseMoveSpeed）"
+    },
+    "answer": "AB",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 179,
+    "type": "multi",
+    "question": "Trigger 型碰撞检测的触发条件包括？（ ）",
+    "options": {
+      "A": "双方必须都有刚体组件",
+      "B": "至少一方勾选“是触发器”",
+      "C": "双方都有碰撞器",
+      "D": "触发OnCollisionEnter()函数"
+    },
+    "answer": "BC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 180,
+    "type": "multi",
+    "question": "加速带相关程序的核心功能包括？（ ）",
+    "options": {
+      "A": "角色加速",
+      "B": "播放加速特效",
+      "C": "触发角色跳跃",
+      "D": "播放加速音效"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 181,
+    "type": "multi",
+    "question": "协程的核心特征包括？（ ）",
+    "options": {
+      "A": "返回值类型为IEnumerator",
+      "B": "包含yield挂起语句",
+      "C": "通过StartCoroutine()启动",
+      "D": "可直接返回值"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 182,
+    "type": "multi",
+    "question": "贴图滚动动画的实现需修改的属性有？（ ）",
+    "options": {
+      "A": "贴图分辨率",
+      "B": "滚动速度（scrollSpeedX/scrollSpeedY）",
+      "C": "贴图偏移量（Offset）",
+      "D": "材质渲染模式"
+    },
+    "answer": "BC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 183,
+    "type": "multi",
+    "question": "下列哪些不属于特效管理器中的特效对象池容器？（ ）",
+    "options": {
+      "A": "Dictionary<FXType, Queue<GameObject>> effectPool",
+      "B": "List<GameObject> effectPool",
+      "C": "Dictionary<FXType, GameObject> effectPool",
+      "D": "Queue<FloatingText> effectPool"
+    },
+    "answer": "BCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 184,
+    "type": "multi",
+    "question": "课堂上学习的声音管理器支持的播放类型包括？（ ）",
+    "options": {
+      "A": "背景音乐（循环播放）",
+      "B": "音效（单次播放）",
+      "C": "语音（延迟播放）",
+      "D": "混合音频（多轨道）"
+    },
+    "answer": "AB",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 185,
+    "type": "multi",
+    "question": "浮动文本动画的核心功能包括？（ ）",
+    "options": {
+      "A": "随机初始位置",
+      "B": "文本框向上漂浮运动",
+      "C": "文本框自动隐藏回收",
+      "D": "文本内容动态修改"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 186,
+    "type": "multi",
+    "question": "事件机制的核心步骤包括？（ ）",
+    "options": {
+      "A": "定义事件",
+      "B": "定义事件触发函数",
+      "C": "注册事件（绑定回调函数）",
+      "D": "触发事件"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 187,
+    "type": "multi",
+    "question": "配置表的设计流程包括？（ ）",
+    "options": {
+      "A": "Excel设计表格结构",
+      "B": "另存为制表符分隔的文本文件",
+      "C": "修改编码为UTF-8",
+      "D": "从Resources/Config文件夹导入配置表文本内容"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 188,
+    "type": "multi",
+    "question": "技能系统的核心组成部分包括？（ ）",
+    "options": {
+      "A": "技能配置表（SkillConfig）",
+      "B": "技能数据类（SkillData）",
+      "C": "技能基类（BaseSkill）",
+      "D": "技能管理器（SkillManager）"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 189,
+    "type": "multi",
+    "question": "怪物基类 Monster 的核心函数包括？（ ）",
+    "options": {
+      "A": "Init()",
+      "B": "OnHurt()",
+      "C": "Dead()",
+      "D": "ShowFloatingText()"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 190,
+    "type": "multi",
+    "question": "战斗管理器 BattleManager 的核心功能包括？（ ）",
+    "options": {
+      "A": "创建怪物",
+      "B": "播放技能特效",
+      "C": "处理怪物死亡",
+      "D": "查找攻击范围内怪物"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 191,
+    "type": "multi",
+    "question": "UI技能按钮的核心组件包括？（ ）",
+    "options": {
+      "A": "Button",
+      "B": "Image",
+      "C": "GameButtonScale",
+      "D": "遮罩Mask组件"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 192,
+    "type": "multi",
+    "question": "目前我们已实现的角色状态切换的触发条件包括？（ ）",
+    "options": {
+      "A": "按键输入",
+      "B": "碰撞检测触发",
+      "C": "物理范围检测触发",
+      "D": "变量数值判定触发（如生命值小于或等于0）"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 193,
+    "type": "multi",
+    "question": "关于Unity中导入的图片纹理类型与格式，下面描述正确的是：______。",
+    "options": {
+      "A": "贴图通常使用PNG或TGA格式，因为它们包含透明通道",
+      "B": "UV坐标用于描述贴图如何映射到3D模型表面",
+      "C": "JPG格式因包含透明通道而常被优先选用",
+      "D": "默认类型的图片会被强制设定为2的次方的分辨率"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 194,
+    "type": "multi",
+    "question": "Unity编辑器的主要窗口包括：______。",
+    "options": {
+      "A": "Hierarchy（层级）窗口",
+      "B": "Photoshop窗口",
+      "C": "Console（控制台）窗口",
+      "D": "Project（项目）窗口"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 195,
+    "type": "multi",
+    "question": "Console控制台窗口的提示信息按优先级分为：______。",
+    "options": {
+      "A": "白色，普通提示信息",
+      "B": "黄色，警告，程序能运行但可能有隐患",
+      "C": "红色，错误，必须解决否则项目无法运行",
+      "D": "绿色，表示编译成功"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 196,
+    "type": "multi",
+    "question": "关于组件（Component），下面描述正确的是：______。",
+    "options": {
+      "A": "组件是一个类，必须继承自MonoBehaviour",
+      "B": "组件类不能通过new操作符实例化",
+      "C": "组件实例化的方式是将其依附于一个游戏物体身上",
+      "D": "组件只能通过new操作符实例化"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 197,
+    "type": "multi",
+    "question": "关于Unity的生命周期函数，下面描述正确的是：______。",
+    "options": {
+      "A": "Awake在游戏物体被激活瞬间执行，终生只执行一次",
+      "B": "Start的执行顺序在Awake之后",
+      "C": "Update在游戏物体激活后每一帧运行一次",
+      "D": "除Awake、Start、Update外，还有LateUpdate、FixedUpdate等"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 198,
+    "type": "multi",
+    "question": "关于POT与NPOT图片，下面描述正确的是：______。",
+    "options": {
+      "A": "POT指2的次方分辨率，NPOT指非2的次方分辨率",
+      "B": "POT图片相比NPOT有更高的压缩率",
+      "C": "设为Sprite(2D and UI)类型的UI图片会严格遵守图片本身分辨率，但内存消耗增大",
+      "D": "NPOT图片的压缩率一定高于POT图片"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 199,
+    "type": "multi",
+    "question": "关于进度条的制作与动画，下面描述正确的是：______。",
+    "options": {
+      "A": "进度条背景图片框的图像类型通常设置为“切片”",
+      "B": "进度条前景图片框的图像类型通常设置为“填充”，填充方法可设为“水平”",
+      "C": "可用协程在循环中不断累加Image组件的fillAmount属性来实现进度变化",
+      "D": "Time.deltaTime表示每一帧消耗的时间，可用于按时间均匀推进进度"
+    },
+    "answer": "ABCD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 200,
+    "type": "multi",
+    "question": "在Unity脚本中，关于用transform.Find和GetComponent获取子物体组件的操作，下面描述正确的是：______。",
+    "options": {
+      "A": "transform.Find通过名字查找该物体下的子物体，返回子物体的Transform组件",
+      "B": "GetComponent<>用于获得物体身上的某个组件，组件类型写在尖括号中",
+      "C": "任何游戏物体（无论3D还是2D）身上都有Transform组件",
+      "D": "transform.Find直接返回Button组件，可立即调用onClick"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 201,
+    "type": "multi",
+    "question": "关于TextMeshPro文本框，下面描述正确的是：______。",
+    "options": {
+      "A": "需要通过字体资产（SDF）才能正常显示中文",
+      "B": "把字体资产的atlas宽高设为2048会减小字体文件的大小",
+      "C": "OutLine属性用于设置文字的勾边效果",
+      "D": "Underlay属性用于设置文字的阴影效果"
+    },
+    "answer": "ACD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 202,
+    "type": "multi",
+    "question": "关于单例设计模式，下面描述正确的是：______。",
+    "options": {
+      "A": "一个类只需要有一个实例时，可将其设计为单例类",
+      "B": "各类管理器通常用单例来实现",
+      "C": "单例类典型结构包含一个private static实例字段和一个public static的Instance属性",
+      "D": "单例类不能用脚本实现"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 203,
+    "type": "multi",
+    "question": "关于UI管理器所用的窗口资源池机制，下面描述正确的是：______。",
+    "options": {
+      "A": "用Dictionary存储已打开过的窗口",
+      "B": "第一次打开窗口时用Resources.Load加载预物体，再用Instantiate复制出克隆体",
+      "C": "关闭窗口时直接隐藏窗口对象",
+      "D": "再次打开同一窗口时必须重新加载预物体并新建对象"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 204,
+    "type": "multi",
+    "question": "关于预物体（Prefab），下面描述正确的是：______。",
+    "options": {
+      "A": "预物体的图标是蓝色的方块",
+      "B": "把层级面板中的物体拖到项目面板即可生成预物体",
+      "C": "预物体生成时记录并保留物体当时的状态",
+      "D": "预物体生成后其状态再也无法修改"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 205,
+    "type": "multi",
+    "question": "关于场景与场景切换，下面描述正确的是：______。",
+    "options": {
+      "A": "一个场景可以存储一个关卡的信息",
+      "B": "SceneManager.LoadScene可用于切换场景",
+      "C": "SceneManager.LoadSceneAsync用于同步加载场景",
+      "D": "DontDestroyOnLoad可使物体在场景切换时不被删除"
+    },
+    "answer": "ABD",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 206,
+    "type": "multi",
+    "question": "关于Terrain地形系统，下面描述正确的是：______。",
+    "options": {
+      "A": "可在层级面板空白处右键->3D物体->Terrain创建地形",
+      "B": "可设置地形的大小和高度等参数",
+      "C": "可以创建临近地块并扩展地形范围",
+      "D": "绘制地形时可选用不同笔刷，按住D键可删除笔刷"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 207,
+    "type": "multi",
+    "question": "在编写随机提示信息功能时，下面描述正确的是：______。",
+    "options": {
+      "A": "数组的Length属性可获得数组元素个数",
+      "B": "Random.Range(0, len)可获得指定范围内的随机整数",
+      "C": "可用随机数作为数组下标取出一条提示信息",
+      "D": "数组下标从1开始计数"
+    },
+    "answer": "ABC",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 208,
+    "type": "fill",
+    "question": "增强现实的缩写是AR，它是______________________的英文缩写。虚拟现实的缩写是VR，它是______________________的英文缩写。混合现实的缩写是MR，它是____________________的英文缩写。",
+    "options": {
+      "空1": "Augmented Reality",
+      "空2": "Virtual Reality",
+      "空3": "Mixed Reality"
+    },
+    "answer": "空1:Augmented Reality | 空2:Virtual Reality | 空3:Mixed Reality",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 209,
+    "type": "fill",
+    "question": "3D模型通常是由一些建模软件制作完成的。3ds Max的源文件的扩展名是3ds或____________，Maya的源文件的扩展名是_________，Blender的源文件的扩展名是___________。",
+    "options": {
+      "空1": "max",
+      "空2": "ma",
+      "空3": "blend"
+    },
+    "answer": "空1:max | 空2:ma | 空3:blend",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 210,
+    "type": "fill",
+    "question": "目前，市场上主流的虚拟现实技术开发平台是_____________和_______________。",
+    "options": {
+      "空1": "Unity",
+      "空2": "Unreal"
+    },
+    "answer": "空1:Unity | 空2:Unreal",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 211,
+    "type": "fill",
+    "question": "Unity中内置的UI系统叫做_______________（请写大写），在本学期的课程中，我们使用它进行所有的UI设计。",
+    "options": {
+      "空1": "UGUI"
+    },
+    "answer": "UGUI",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 212,
+    "type": "fill",
+    "question": "摄像机组件中有一个重要的属性___________（请写英语），它决定了摄像机内容在Game窗口中的渲染顺序。它的值越大，其渲染顺序越靠后。",
+    "options": {
+      "空1": "depth"
+    },
+    "answer": "depth",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 213,
+    "type": "fill",
+    "question": "在Unity中，人物角色依靠Animator组件，来实现其动作的播放和基本控制。而人物具体动画的切换，是由______________（请写中文名称）来控制的。",
+    "options": {
+      "空1": "动画控制器"
+    },
+    "answer": "动画控制器",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 214,
+    "type": "fill",
+    "question": "在Unity中，如果一张图片是用于UI界面设计的，它的图片类型应该被设置为Sprite(2d 和UI)类型，它的Sprite模式应该被设置为______________（请写中文）模式。",
+    "options": {
+      "空1": "单一"
+    },
+    "answer": "单一",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 215,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "下面的代码实现的功能是，在Update函数中，每间隔1秒，调用一次MonsterAI()函数，请填写完整此代码：\n"
+      },
+      {
+        "t": "code",
+        "c": "private float interval = 0;   //时间间隔变量.\nvoid Update(){\ninterval += ______________;\nif(_________>=1){\nMonsterAI();\ninterval = ______;\n}\n}\n"
+      }
+    ],
+    "options": {
+      "空1": "Time.deltaTime",
+      "空2": "interval",
+      "空3": "0"
+    },
+    "answer": "空1:Time.deltaTime | 空2:interval | 空3:0",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 216,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "单例的标准格式如下所示(以声音管理器为例)，请填写完整此代码：\n"
+      },
+      {
+        "t": "code",
+        "c": "public class AudioManager : MonoBehaviour\n{\nprivate ______ AudioManager _instance;\npublic static AudioManager Instance{\n    ______{\n        return _instance;\n    }\n}\nvoid Start(){\n    _instance = ______;\n}\n}\n"
+      }
+    ],
+    "options": {
+      "空1": "static",
+      "空2": "get",
+      "空3": "this"
+    },
+    "answer": "空1:static | 空2:get | 空3:this",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 217,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "技能基类的冷却时间倒计时协程的代码如下所示，请填写完整此代码：\n"
+      },
+      {
+        "t": "code",
+        "c": "________ CDCoroutine(float cd){     //此空填写协程函数的返回值类型.\nfloat deltaTime = 0;\nwhile(cd>0){\n    if(cd>=______){\n        deltaTime = 1;    //每秒倒计时1次.\n    }else{\n        deltaTime = cd;  //剩余时间不足1秒，则协程挂起时间为当前剩余时间.\n    }\n    cd--;\n    yield return new ___________(deltaTime);  //让协程挂起deltaTime秒.\n}\n//倒计时结束.\nisCoolDown = true;\n}\n"
+      }
+    ],
+    "options": {
+      "空1": "IEnumerator",
+      "空2": "1",
+      "空3": "WaitForSeconds"
+    },
+    "answer": "空1:IEnumerator | 空2:1 | 空3:WaitForSeconds",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 218,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "技能管理器中触发技能的TriggerSkill()函数的代码如下所示，请填写完整此代码：\n"
+      },
+      {
+        "t": "code",
+        "c": "//触发技能，参数caster是技能的释放着.\npublic void TriggerSkill(int id,Role caster){\nSkillData data = SkillDatas.Instance.getSkillDataById(id);  //获得技能数据.\nType type = Type.________(data.skillType.ToString());  //将技能类型字符串转换为类.\nBaseSkill skill = caster.GetComponent(type) as BaseSkill;\nif(skill == null){\n    //AddComponent用于将一个组件，挂在一个物体身上，使得该组件实例化.\n    skill = caster.____________.AddComponent(type) as BaseSkill;\n}\nskill.Init(data);  //初始化技能.\nskill.TriggerSkill();   //触发技能的逻辑.\n}\n"
+      }
+    ],
+    "options": {
+      "空1": "GetType",
+      "空2": "gameObject"
+    },
+    "answer": "空1:GetType | 空2:gameObject",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 219,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "Unity3D引擎的最大特点是："
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)"
+      }
+    ],
+    "options": {
+      "空1": "跨平台"
+    },
+    "answer": "跨平台",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 220,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "在Unity中，摄像机的关键属性Projection有两种投影模式可以选择，它们分别是(请用中文回答)"
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)  ____(2)"
+      }
+    ],
+    "options": {
+      "空1": "透视",
+      "空2": "正交"
+    },
+    "answer": "空1:透视 | 空2:正交",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 221,
+    "type": "fill",
+    "question": "启动协程的函数是 _______ ，停止单个协程的函数是______(注意，大小写不可写错)",
+    "options": {
+      "空1": "StartCoroutine",
+      "空2": "StopCoroutine"
+    },
+    "answer": "空1:StartCoroutine | 空2:StopCoroutine",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 222,
+    "type": "fill",
+    "question": "在Unity中，对于 _______ 的分辨率的图片，可以非常高效的压缩和处理。在Unity的图片预览中，该类图片会显示标注为POT。(请填写中文)",
+    "options": {
+      "空1": "2的次方"
+    },
+    "answer": "2的次方",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 223,
+    "type": "fill",
+    "question": "在进行虚拟现实项目的开发中，我们通常会选择___________*1080的分辨率作为我们项目的固定长宽比。",
+    "options": {
+      "空1": "1920"
+    },
+    "answer": "1920",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 224,
+    "type": "fill",
+    "question": "我们可以通过一些快捷方式，实现对场景视图中的游戏物体的三维变换操作。其中，按下_____键，可以旋转物体。按下____键，可以平移物体。按下________键，可以缩放物体。(请填小写字母)",
+    "options": {
+      "空1": "e",
+      "空2": "w",
+      "空3": "r"
+    },
+    "answer": "空1:e | 空2:w | 空3:r",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 225,
+    "type": "fill",
+    "question": "状态机中，每帧执行的状态更新事件是OnStateUpdate，退出当前状态的事件是________，进入新状态的事件是________。（填函数名）",
+    "options": {
+      "空1": "OnStateExit",
+      "空2": "OnStateEnter"
+    },
+    "answer": "空1:OnStateExit | 空2:OnStateEnter",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 226,
+    "type": "fill",
+    "question": "动画控制器中，用于实现单向动画切换的参数类型是Trigger，用于实现两动画来回切换的参数类型是________，用于实现动画平滑融合的参数类型是________。（填参数类型的英文名称）",
+    "options": {
+      "空1": "Bool",
+      "空2": "Float"
+    },
+    "answer": "空1:Bool | 空2:Float",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 227,
+    "type": "fill",
+    "question": "特效管理器和声音管理器采用的设计模式是________模式，其核心特征是确保类在项目中只有________实例。（填中文）",
+    "options": {
+      "空1": "单例",
+      "空2": "一个"
+    },
+    "answer": "空1:单例 | 空2:一个",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 228,
+    "type": "fill",
+    "question": "3D模型通常由三个部分组成，它们是________、________和________。其中网格的英文是Mesh，材质的英文是Material，贴图依附于材质存在。",
+    "options": {
+      "空1": "网格（Mesh）",
+      "空2": "材质（Material）",
+      "空3": "贴图（Texture）"
+    },
+    "answer": "空1:网格（Mesh） | 空2:材质（Material） | 空3:贴图（Texture）",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 229,
+    "type": "fill",
+    "question": "Unity编辑器包含6个主要窗口，其中用于列出场景中游戏对象名字的是________窗口，用于查看和修改所选物体属性的是________窗口，用于显示调试、警告和错误信息的是________窗口。（填中文名称）",
+    "options": {
+      "空1": "层级（Hierarchy）",
+      "空2": "属性（Inspector／检查器）",
+      "空3": "控制台（Console）"
+    },
+    "answer": "空1:层级（Hierarchy） | 空2:属性（Inspector／检查器） | 空3:控制台（Console）",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 230,
+    "type": "fill",
+    "question": "关于贴图与方向表示：法线贴图利用颜色值保存模型表面各点的________方向；Unity中用四元素（Quaternion）表示方向，可以避免欧拉角带来的________bug；描述贴图如何展开并映射到模型表面的坐标称为________坐标。",
+    "options": {
+      "空1": "法线",
+      "空2": "万向锁",
+      "空3": "UV"
+    },
+    "answer": "空1:法线 | 空2:万向锁 | 空3:UV",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 231,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "按钮点击事件的注册通常遵循固定写法，请补全下面的代码：\n"
+      },
+      {
+        "t": "code",
+        "c": "private Button btn;\nprivate void init(){\n    if(btn == null){\n        btn = transform.________(\"btn\").GetComponent<Button>();\n        btn.onClick.________(OnBtnClick);\n    }\n}\nvoid OnBtnClick(){ /* 响应逻辑 */ }"
+      }
+    ],
+    "options": {
+      "空1": "Find",
+      "空2": "AddListener"
+    },
+    "answer": "空1:Find | 空2:AddListener",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 232,
+    "type": "fill",
+    "question": "在Unity中，异步切换场景需要引入命名空间UnityEngine.________，并使用SceneManager.________方法；若希望某个物体在场景切换时不被删除，可在其Start函数中调用________(gameObject)。",
+    "options": {
+      "空1": "SceneManagement",
+      "空2": "LoadSceneAsync",
+      "空3": "DontDestroyOnLoad"
+    },
+    "answer": "空1:SceneManagement | 空2:LoadSceneAsync | 空3:DontDestroyOnLoad",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 233,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "组件是Unity引擎的重要概念，请简单描述一下组件的6大特点。"
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)"
+      }
+    ],
+    "options": {
+      "空1": "(1)组件是一个类。\n(2)组件是一个特殊的类，它必须继承自MonoBehaviour这个基类。\n(3)组件类实例化的方式，就是将其依附于一个游戏物体身上。\n(4)组件类不能通过new操作符实例化。\n(5)要想获得一个游戏物体身上的组件实例，可以通过GetComponent<>()函数实现。\n(6)组件包括一些现成可用的特殊函数，如：Awake()函数，Start()函数等。\n"
+    },
+    "answer": "(1)组件是一个类。\n(2)组件是一个特殊的类，它必须继承自MonoBehaviour这个基类。\n(3)组件类实例化的方式，就是将其依附于一个游戏物体身上。\n(4)组件类不能通过new操作符实例化。\n(5)要想获得一个游戏物体身上的组件实例，可以通过GetComponent<>()函数实现。\n(6)组件包括一些现成可用的特殊函数，如：Awake()函数，Start()函数等。\n",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 234,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "Unity界面布局中涉及6大窗口，请简单描述一下它们的名称及其相应作用。"
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)"
+      }
+    ],
+    "options": {
+      "空1": "(1) Hierarchy窗口(层级窗口)，用于列出游戏运行(或编辑)时，实例化(Instance)的游戏物体的名字。\n(2) Project窗口(项目窗口)，用于存放项目中需要用到的各类资源文件。\n(3) Scene窗口(场景窗口)，用于游戏或虚拟现实项目的3D编辑，开发人员可以通过该窗口，编辑场景中所有实例化的对象。\n(4) Game窗口(游戏窗口)，即项目运行时（点击播放按钮后），我们用户可以看到的内容的展示窗口。\n(5) 属性窗口(Inpector窗口)，鼠标左键选中任何文件或物体，属性窗口里面都会显示出该文件或物体的属性。\n(6) Console(控制台)窗口：对程序员来说最重要的窗口。它里面会显示各种调试信息，警告或报错信息。"
+    },
+    "answer": "(1) Hierarchy窗口(层级窗口)，用于列出游戏运行(或编辑)时，实例化(Instance)的游戏物体的名字。\n(2) Project窗口(项目窗口)，用于存放项目中需要用到的各类资源文件。\n(3) Scene窗口(场景窗口)，用于游戏或虚拟现实项目的3D编辑，开发人员可以通过该窗口，编辑场景中所有实例化的对象。\n(4) Game窗口(游戏窗口)，即项目运行时（点击播放按钮后），我们用户可以看到的内容的展示窗口。\n(5) 属性窗口(Inpector窗口)，鼠标左键选中任何文件或物体，属性窗口里面都会显示出该文件或物体的属性。\n(6) Console(控制台)窗口：对程序员来说最重要的窗口。它里面会显示各种调试信息，警告或报错信息。",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 235,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "请简述什么是单例？请列举出至少3个常规游戏设计中用到的单例类型的总控制器。"
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)"
+      }
+    ],
+    "options": {
+      "空1": "单例是单一的类的实例(整个项目中，该类的实例有且只能有一个)，通常用于项目中的总控制器，如战斗控制器，特效控制器，声音控制器，关卡控制器，数据控制器。"
+    },
+    "answer": "单例是单一的类的实例(整个项目中，该类的实例有且只能有一个)，通常用于项目中的总控制器，如战斗控制器，特效控制器，声音控制器，关卡控制器，数据控制器。",
+    "difficulty": "中",
+    "explanation": ""
+  },
+  {
+    "id": 236,
+    "type": "fill",
+    "question": [
+      {
+        "t": "text",
+        "c": "MVC全名是Model View Controller，是模型(model)－视图(view)－控制器(controller)的缩写，是一种软件设计典范。其中，控制器(Controller)是最重要的环节。请举出至少5个例子，说明通常游戏项目中，控制器能实现的功能。"
+      },
+      {
+        "t": "text",
+        "c": "\n____(1)"
+      }
+    ],
+    "options": {
+      "空1": "(1) 控制器类中，通常会保存对数据模型和视图(实例)的引用，并负责对这些实例的初始化。\n(2) 控制器类，通常会包含角色的状态机(待机、跑步、攻击、受伤、死亡) 。\n(3) 控制器类，通常会包含buff的添加，判定，移除等核心逻辑。\n(4) 控制器类，通常会包含AI的调用逻辑。\n(5) 控制器类，通常会包含角色与外界的交互逻辑。"
+    },
+    "answer": "(1) 控制器类中，通常会保存对数据模型和视图(实例)的引用，并负责对这些实例的初始化。\n(2) 控制器类，通常会包含角色的状态机(待机、跑步、攻击、受伤、死亡) 。\n(3) 控制器类，通常会包含buff的添加，判定，移除等核心逻辑。\n(4) 控制器类，通常会包含AI的调用逻辑。\n(5) 控制器类，通常会包含角色与外界的交互逻辑。",
+    "difficulty": "中",
+    "explanation": ""
+  }
+]
